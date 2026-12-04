@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A-yo Barber | Barberia & Prenotazioni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">A-YO <span>BARBER</span></a>
+      <nav class="nav-links" aria-label="Menu principale">
+        <a href="#servizi">Servizi</a>
+        <a href="#galleria">Tagli</a>
+        <a href="#prenota" class="btn-nav">Prenota</a>
+        <a href="#contatti">Contatti</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-content">
+        <p class="eyebrow">Barber Shop • Precisione & Stile</p>
+        <h1>A-YO BARBER</h1>
+        <p class="hero-desc">
+          Fade puliti, rifiniture a raso e cura del dettaglio. Scegli giorno, ora e servizio e invia subito la tua richiesta di prenotazione.
+        </p>
+        <div class="hero-actions">
+          <a href="#prenota" class="btn btn-primary">Prenota un appuntamento</a>
+          <a href="#galleria" class="btn btn-outline">Guarda i tagli</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="servizi" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Servizi & Listino</h2>
+          <p>Aggiorna prezzi e durate in base al listino attuale del locale.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-top">
+              <h3>Taglio & Styling</h3>
+              <span class="price">€ 20</span>
+            </div>
+            <p>Consulenza forma del viso, sfumatura (skin fade o taper), forbici e styling finale.</p>
+            <span class="meta">Durata: ~35 min</span>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>Barba & Panno Caldo</h3>
+              <span class="price">€ 15</span>
+            </div>
+            <p>Modellatura barba, preparazione con panno caldo, definizione a lama e olio idratante.</p>
+            <span class="meta">Durata: ~25 min</span>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3>Combo Taglio + Barba</h3>
+              <span class="price">€ 30</span>
+            </div>
+            <p>Pacchetto completo per taglio, sfumatura e trattamento barba con rifinitura di precisione.</p>
+            <span class="meta">Durata: ~55 min</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="galleria" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Galleria Tagli</h2>
+          <p>Inserisci in <code>img/</code> le foto reali dei lavori fatti da @ayo_barber_.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="photo-card">
+            <img src="img/taglio-1.jpg" alt="Sfumatura skin fade realizzata da A-yo Barber" />
+            <figcaption>Skin Fade & Crop</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="img/taglio-2.jpg" alt="Taglio con riga definita e sfumatura laterale" />
+            <figcaption>Taper & Line-Up</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="img/taglio-3.jpg" alt="Taglio testurizzato con forbici" />
+            <figcaption>Textured Cut</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="img/taglio-4.jpg" alt="Rifinitura barba e taglio completo" />
+            <figcaption>Full Combo + Beard</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="prenota" class="section">
+      <div class="container booking-wrap">
+        <div class="booking-info">
+          <h2>Prenota la tua seduta</h2>
+          <p>
+            Compila i campi qui accanto: potrai inviare la richiesta direttamente via <strong>WhatsApp</strong> oppure tramite <strong>Email</strong> con tutti i dettagli già pronti.
+          </p>
+          <ul class="info-list">
+            <li><strong>Orari indicativi:</strong> Mar–Sab 09:00–19:30</li>
+            <li><strong>Indirizzo:</strong> Via Esempio 12, Città (modifica qui)</li>
+            <li><strong>Conferma:</strong> Ricevi conferma diretta dal barbiere</li>
+          </ul>
+        </div>
+
+        <form id="bookingForm" class="booking-form">
+          <div class="field">
+            <label for="nome">Nome e cognome</label>
+            <input type="text" id="nome" name="nome" placeholder="Es. Marco Rossi" required />
+          </div>
+
+          <div class="field">
+            <label for="telefono">Il tuo telefono</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="Es. +39 333 1234567" required />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="data">Giorno preferito</label>
+              <input type="date" id="data" name="data" required />
+            </div>
+            <div class="field">
+              <label for="ora">Fascia oraria</label>
+              <select id="ora" name="ora" required>
+                <option value="">Seleziona</option>
+                <option value="09:30">09:30</option>
+                <option value="11:00">11:00</option>
+                <option value="14:30">14:30</option>
+                <option value="16:00">16:00</option>
+                <option value="17:30">17:30</option>
+                <option value="18:30">18:30</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="servizio">Servizio</label>
+            <select id="servizio" name="servizio" required>
+              <option value="Taglio & Styling (€20)">Taglio & Styling (€20)</option>
+              <option value="Barba & Panno Caldo (€15)">Barba & Panno Caldo (€15)</option>
+              <option value="Combo Taglio + Barba (€30)">Combo Taglio + Barba (€30)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="note">Note sul taglio (opzionale)</label>
+            <textarea id="note" name="note" rows="2" placeholder="Es. sfumatura bassa, lascio lungo sopra..."></textarea>
+          </div>
+
+          <div class="form-buttons">
+            <button type="button" id="sendWhatsApp" class="btn btn-primary">Prenota su WhatsApp</button>
+            <button type="button" id="sendEmail" class="btn btn-outline">Invia via Email</button>
+          </div>
+          <p id="formFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="contatti" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Contatti & Social</h2>
+          <p>Sostituisci telefono, email e link Instagram con i dati ufficiali della barberia.</p>
+        </div>
+        <div class="grid-3 contact-grid">
+          <div class="card">
+            <h3>Telefono / WhatsApp</h3>
+            <p><a id="shopPhoneLink" href="tel:+393330000000">+39 333 000 0000</a></p>
+            <span class="meta">Chiamate e messaggi diretti</span>
+          </div>
+
+          <div class="card">
+            <h3>Email</h3>
+            <p><a id="shopEmailLink" href="mailto:info@ayobarber.it">info@ayobarber.it</a></p>
+            <span class="meta">Per info e richieste</span>
+          </div>
+
+          <div class="card">
+            <h3>Instagram</h3>
+            <p>
+              <a href="https://www.instagram.com/ayo_barber_/" target="_blank" rel="noopener noreferrer">
+                @ayo_barber_
+              </a>
+            </p>
+            <span class="meta">Portfolio tagli e novità</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-wrap">
+      <p>© <span id="year"></span> A-yo Barber. Tutti i diritti riservati.</p>
+      <a href="https://www.instagram.com/ayo_barber_/" target="_blank" rel="noopener noreferrer">Instagram @ayo_barber_</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
