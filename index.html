@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blu Moon Pizzeria | Solanas, Cabras (OR)</title>
+    <meta name="description" content="Pizzeria Blu Moon a Solanas, Cabras. Pizze artigianali a lunga lievitazione, specialità sarde e forno a legna.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Collegamento al CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="brand">
+                <!-- Logo SVG Blu Moon -->
+                <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="32" cy="32" r="30" fill="#0B192C" stroke="#D4AF37" stroke-width="2"/>
+                    <path d="M36 14C26.0589 14 18 22.0589 18 32C18 41.9411 26.0589 50 36 50C38.62 50 41.11 49.44 43.35 48.43C36.88 46.83 32 40.98 32 34C32 25.72 38.72 19 47 19C47.34 19 47.67 19.01 48 19.03C44.91 15.93 40.68 14 36 14Z" fill="#D4AF37"/>
+                    <circle cx="44" cy="28" r="2" fill="#38BDF8"/>
+                    <circle cx="48" cy="36" r="1.5" fill="#D4AF37"/>
+                </svg>
+                <div class="brand-text">
+                    <span class="brand-title">BLU MOON</span>
+                    <span class="brand-sub">PIZZERIA • SOLANAS</span>
+                </div>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#menu">Il Menu</a>
+                <a href="#orari">Orari & Giorni</a>
+                <a href="#dove-siamo">Dove Siamo</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="cart-btn" id="openCartBtn" aria-label="Apri ordine asporto">
+                    🍕 <span id="cartCount">0</span>
+                </button>
+                <a href="tel:+390783000000" class="btn btn-primary">📞 Chiama Ora</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <div class="status-badge" id="statusBadge">
+                <span class="status-dot"></span>
+                <span id="statusText">Verifica orario...</span>
+            </div>
+            <h1>La vera pizza sotto le stelle di <span class="gold-text">Solanas</span></h1>
+            <p>Impasto a lunga lievitazione (48 ore), forno tradizionale e i migliori ingredienti della penisola del Sinis. Gustala nel nostro locale o ordinala d'asporto.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary btn-lg">Sfoglia il Menu</a>
+                <a href="tel:+390783000000" class="btn btn-outline btn-lg">Prenota Tavolo / Asporto</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section id="menu" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Il Nostro Menu</h2>
+                <p>Tutte le pizze sono disponibili anche con impasto integrale o senza glutine (+1,50€)</p>
+            </div>
+
+            <!-- Filtri Categorie -->
+            <div class="menu-filters" id="menuFilters">
+                <button class="filter-btn active" data-category="tutte">Tutte</button>
+                <button class="filter-btn" data-category="classiche">Le Classiche</button>
+                <button class="filter-btn" data-category="sarde">Specialità Sarde</button>
+                <button class="filter-btn" data-category="bianche">Le Bianche</button>
+                <button class="filter-btn" data-category="bibite">Bibite & Birre</button>
+            </div>
+
+            <!-- Griglia Pizze (popolata da script.js) -->
+            <div class="menu-grid" id="menuGrid"></div>
+        </div>
+    </section>
+
+    <!-- ORARI E INFORMAZIONI -->
+    <section id="orari" class="section section-dark">
+        <div class="container info-grid">
+            <div class="info-card">
+                <h3>🕒 Orari & Giorni di Apertura</h3>
+                <ul class="hours-list">
+                    <li><span>Lunedì</span> <span>19:00 – 23:30</span></li>
+                    <li class="closed"><span>Martedì</span> <span>Chiuso (Riposo)</span></li>
+                    <li><span>Mercoledì</span> <span>19:00 – 23:30</span></li>
+                    <li><span>Giovedì</span> <span>19:00 – 23:30</span></li>
+                    <li><span>Venerdì</span> <span>19:00 – 00:00</span></li>
+                    <li><span>Sabato</span> <span>19:00 – 00:00</span></li>
+                    <li><span>Domenica</span> <span>19:00 – 23:30</span></li>
+                </ul>
+                <p class="note">* Nei mesi estivi (Luglio e Agosto) aperti tutti i giorni!</p>
+            </div>
+
+            <div class="info-card" id="dove-siamo">
+                <h3>📍 Contatti & Posizione</h3>
+                <p class="address"><strong>Pizzeria Blu Moon</strong><br>Via Nazionale / Frazione Solanas<br>09072 Cabras (OR) - Sardegna</p>
+                
+                <div class="contact-boxes">
+                    <a href="tel:+390783000000" class="contact-item">
+                        <span class="icon">📞</span>
+                        <div>
+                            <small>Telefono Fisso</small>
+                            <strong>0783 000000</strong>
+                        </div>
+                    </a>
+                    <a href="https://wa.me/393400000000?text=Ciao%20Blu%20Moon!%20Vorrei%20prenotare..." target="_blank" class="contact-item">
+                        <span class="icon">💬</span>
+                        <div>
+                            <small>WhatsApp Ordini</small>
+                            <strong>340 0000000</strong>
+                        </div>
+                    </a>
+                </div>
+
+                <a href="https://maps.google.com/?q=Solanas+Cabras+OR" target="_blank" class="btn btn-outline full-width">
+                    🗺️ Apri su Google Maps
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>© <span id="year"></span> Pizzeria Blu Moon - Solanas, Cabras (OR). Tutti i diritti riservati.</p>
+        </div>
+    </footer>
+
+    <!-- MODALE CARRELLO ASPORTO -->
+    <div class="modal-backdrop" id="cartModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Il Tuo Ordine d'Asporto</h3>
+                <button class="close-btn" id="closeCartBtn">×</button>
+            </div>
+            <div class="modal-body" id="cartItems">
+                <p class="empty-cart">Nessuna pizza selezionata.</p>
+            </div>
+            <div class="modal-footer">
+                <div class="total-row">
+                    <span>Totale stimato:</span>
+                    <strong id="cartTotal">€ 0,00</strong>
+                </div>
+                <p class="small-note">Prepara la lista qui e inviala su WhatsApp o leggila al telefono!</p>
+                <div class="modal-actions">
+                    <button id="whatsappOrderBtn" class="btn btn-whatsapp">Invia su WhatsApp</button>
+                    <a href="tel:+390783000000" class="btn btn-primary">Chiama per Ordinare</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Collegamento al JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
