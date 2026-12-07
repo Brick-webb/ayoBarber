@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f0f12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Account | A-Yò Barber - Via Canepa 38, Oristano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=9" />
+</head>
+<body class="has-mobile-bar">
+  <header class="topbar">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <img src="img/logo.png" alt="Logo A-Yò Barber" class="brand-logo" />
+        <span>A-YÒ <strong>BARBER</strong></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Menu pagina account">
+        <a href="index.html#salone" data-i18n="nav_shop">Il Salone</a>
+        <a href="index.html#servizi" data-i18n="nav_services">Servizi</a>
+        <a href="index.html#galleria" data-i18n="nav_gallery">Tagli</a>
+        <a href="index.html#prenota" class="btn-nav" data-i18n="nav_book">Prenota</a>
+        <a href="index.html#contatti" data-i18n="nav_contact">Contatti</a>
+      </nav>
+
+      <div class="controls" aria-label="Lingua, tema e menu">
+        <div class="lang-switch" role="group" aria-label="Seleziona lingua">
+          <button type="button" class="lang-btn active" data-lang="it" onclick="window.setAyoLang && window.setAyoLang('it')">IT</button>
+          <button type="button" class="lang-btn" data-lang="en" onclick="window.setAyoLang && window.setAyoLang('en')">EN</button>
+          <button type="button" class="lang-btn" data-lang="es" onclick="window.setAyoLang && window.setAyoLang('es')">ES</button>
+        </div>
+        <button type="button" id="themeToggle" class="theme-btn" aria-label="Cambia tema chiaro/scuro" title="Cambia tema" onclick="window.toggleAyoTheme && window.toggleAyoTheme()">
+          🌙
+        </button>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Apri menu" aria-expanded="false" aria-controls="mobileDrawer">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="index.html#salone" class="mobile-drawer-link" data-i18n="nav_shop">Il Salone</a>
+        <a href="index.html#servizi" class="mobile-drawer-link" data-i18n="nav_services">Servizi</a>
+        <a href="index.html#galleria" class="mobile-drawer-link" data-i18n="nav_gallery">Tagli</a>
+        <a href="index.html#prenota" class="mobile-drawer-link" data-i18n="nav_book">Prenota</a>
+        <a href="index.html#contatti" class="mobile-drawer-link" data-i18n="nav_contact">Contatti</a>
+        <a href="account.html" class="mobile-drawer-link mobile-drawer-account" data-i18n="nav_account">Accedi / Registrati</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section ceo-page-main">
+    <div class="container">
+      <div class="section-head">
+        <span class="badge-red">VIA CANEPA 38 • ORISTANO</span>
+        <h1 id="accountMainTitle" data-i18n="acc_page_title">AREA ACCOUNT A-YÒ BARBER</h1>
+        <p id="accountMainSub" data-i18n="acc_page_sub">Accedi al tuo profilo o registrati per gestire le prenotazioni da Stefano.</p>
+      </div>
+
+      <div id="userAuthContainer" class="auth-card-wrap">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" id="tabLoginBtn" class="auth-tab active" data-i18n="acc_tab_login">Accedi</button>
+          <button type="button" id="tabRegisterBtn" class="auth-tab" data-i18n="acc_tab_register">Registrati</button>
+        </div>
+
+        <form id="userLoginForm" class="auth-form">
+          <h2 data-i18n="acc_login_title">Accedi al tuo Account</h2>
+          <p class="auth-sub" data-i18n="acc_login_desc">Inserisci email e password per entrare nella tua area personale.</p>
+
+          <div class="field">
+            <label for="loginEmail" data-i18n="acc_email_lbl">Email</label>
+            <input type="email" id="loginEmail" inputmode="email" autocapitalize="none" autocorrect="off" placeholder="nome@email.it" autocomplete="email" required />
+          </div>
+
+          <div class="field">
+            <label for="loginPassword" data-i18n="acc_pass_lbl">Password</label>
+            <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary" data-i18n="acc_login_btn">Accedi</button>
+          <p id="userLoginFeedback" class="form-feedback error-text" role="status" aria-live="polite"></p>
+        </form>
+
+        <form id="userRegisterForm" class="auth-form" hidden>
+          <h2 data-i18n="acc_reg_title">Crea un Nuovo Account</h2>
+          <p class="auth-sub" data-i18n="acc_reg_desc">Registrati gratuitamente per prenotare più velocemente e seguire i tuoi appuntamenti.</p>
+
+          <div class="field">
+            <label for="regName" data-i18n="acc_name_lbl">Nome e Cognome</label>
+            <input type="text" id="regName" placeholder="Es. Marco Rossi" autocomplete="name" required />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="regEmail" data-i18n="acc_email_lbl">Email</label>
+              <input type="email" id="regEmail" inputmode="email" autocapitalize="none" autocorrect="off" placeholder="marco@email.it" autocomplete="email" required />
+            </div>
+
+            <div class="field">
+              <label for="regPhone" data-i18n="acc_phone_lbl">Numero di Telefono</label>
+              <input type="tel" id="regPhone" inputmode="tel" placeholder="+39 333 1234567" autocomplete="tel" required />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="regPassword" data-i18n="acc_pass_lbl">Password (min. 6 caratteri)</label>
+              <input type="password" id="regPassword" placeholder="••••••••" autocomplete="new-password" minlength="6" required />
+            </div>
+
+            <div class="field">
+              <label for="regPasswordConfirm" data-i18n="acc_pass2_lbl">Conferma Password</label>
+              <input type="password" id="regPasswordConfirm" placeholder="••••••••" autocomplete="new-password" minlength="6" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" data-i18n="acc_reg_btn">Completa Registrazione</button>
+          <p id="userRegisterFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div id="userProfileDashboard" class="ceo-page-dashboard" hidden>
+        <div class="ceo-toolbar">
+          <div class="ceo-status-group">
+            <span class="badge-red" data-i18n="acc_logged_badge">ACCOUNT CLIENTE</span>
+            <strong id="profileHeaderName" class="profile-name-title"></strong>
+          </div>
+          <div class="ceo-toolbar-actions">
+            <a href="index.html#prenota" class="btn btn-primary btn-sm" data-i18n="acc_book_now_btn">+ Nuova Prenotazione</a>
+            <button type="button" id="userLogoutBtn" class="btn-small" data-i18n="acc_logout_btn">Esci dall'Account</button>
+          </div>
+        </div>
+
+        <div class="profile-info-grid">
+          <div class="profile-stat-box">
+            <span class="meta" data-i18n="acc_email_lbl">Email</span>
+            <strong id="profileEmailVal"></strong>
+          </div>
+          <div class="profile-stat-box">
+            <span class="meta" data-i18n="acc_phone_lbl">Numero di Telefono</span>
+            <strong id="profilePhoneVal"></strong>
+          </div>
+          <div class="profile-stat-box">
+            <span class="meta" data-i18n="acc_bookings_count_lbl">Le tue prenotazioni</span>
+            <strong id="profileBookingsCount">0</strong>
+          </div>
+        </div>
+
+        <h3 class="profile-section-title" data-i18n="acc_my_bookings_title">I Miei Appuntamenti</h3>
+        <div id="userBookingsList" class="ceo-list"></div>
+      </div>
+
+      <div id="ceoDashboard" class="ceo-page-dashboard" hidden>
+        <div class="ceo-toolbar">
+          <div class="ceo-status-group">
+            <span class="badge-red" data-i18n="ceo_logged_badge">PANNELLO CEO • STEFANO</span>
+            <span id="ceoStats" class="ceo-stats"></span>
+          </div>
+          <div class="ceo-toolbar-actions">
+            <a href="index.html#prenota" class="btn btn-outline btn-sm" data-i18n="ceo_view_cal">Vedi Calendario</a>
+            <button type="button" id="ceoLogoutBtn" class="btn-small" data-i18n="acc_logout_btn">Esci dall'Account</button>
+          </div>
+        </div>
+
+        <div id="ceoActionBanner" class="ceo-banner" role="status" aria-live="polite" hidden></div>
+
+        <div id="ceoBookingsList" class="ceo-list"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-wrap">
+      <div class="footer-brand">
+        <img src="img/logo.png" alt="Logo A-Yò Barber" />
+        <span>© <span id="year"></span> A-Yò Barber • Via Canepa 38, Oristano</span>
+      </div>
+      <a href="index.html">← Torna al sito principale</a>
+    </div>
+  </footer>
+
+  <div class="mobile-bottom-bar" role="navigation" aria-label="Azioni rapide mobile">
+    <a href="index.html#prenota" class="mbb-btn mbb-primary" data-i18n="mbb_book">Prenota</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=Via+Canepa+38+Oristano" target="_blank" rel="noopener noreferrer" class="mbb-btn mbb-secondary" data-i18n="mbb_map">Mappa</a>
+    <a href="index.html" class="mbb-btn mbb-secondary" data-i18n="mbb_home">Sito</a>
+  </div>
+
+  <script src="script.js?v=9"></script>
+</body>
+</html>
