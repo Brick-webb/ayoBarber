@@ -1,0 +1,1287 @@
+const SHOP_WHATSAPP = "393330000000";
+
+// Credenziali Account CEO (entrando da Accedi con queste credenziali si apre il Pannello CEO)
+const CEO_EMAIL = "ceo@ayobarber.it";
+const CEO_PASS = "ayobarber2026";
+const CEO_NAME = "Stefano (CEO)";
+
+const STORAGE_KEY = "ayo_barber_bookings_v2";
+const USERS_KEY = "ayo_barber_users_v1";
+const CURRENT_USER_KEY = "ayo_barber_current_user_v2";
+const LANG_KEY = "ayo_barber_lang_v1";
+const THEME_KEY = "ayo_barber_theme_v1";
+
+const TIME_SLOTS = [
+  "10:00", "11:00", "12:00",
+  "16:00", "17:00", "18:00", "19:00", "20:00"
+];
+
+const TRANSLATIONS = {
+  it: {
+    nav_shop: "Il Salone",
+    nav_services: "Servizi",
+    nav_gallery: "Tagli",
+    nav_book: "Prenota",
+    nav_contact: "Contatti",
+    nav_account: "Accedi / Registrati",
+    nav_my_account: "Account ({name})",
+    nav_ceo_account: "Pannello CEO",
+    hero_badge: "VIA CANEPA 38 • ORISTANO",
+    hero_desc: "Sfumature pulite, linee definite e cura del dettaglio nel cuore di Oristano. Scopri il salone di Stefano in Via Canepa 38, guarda dove siamo e prenota subito la tua seduta.",
+    hero_where_lbl: "Dove ci trovi:",
+    hero_open_maps: "Apri su Google Maps ↗",
+    hero_cta_book: "Prenota Ora",
+    hero_cta_account: "Crea Account / Accedi",
+    hero_cta_profile: "Il Mio Profilo",
+    hero_cta_ceo: "Gestisci Prenotazioni",
+    shop_title: "Il Salone & Stefano",
+    shop_sub: "Conosci il locale da fuori, l'ambiente interno e Stefano, il parrucchiere di A-Yò Barber.",
+    shop_ext_badge: "DA FUORI",
+    shop_ext_title: "Ingresso in Via Canepa 38",
+    shop_ext_desc: "Facile da raggiungere nel centro di Oristano. Riconosci subito l'insegna rosso-bianca di A-Yò Barber.",
+    shop_int_badge: "DA DENTRO",
+    shop_int_title: "Ambiente Curato & Accogliente",
+    shop_int_desc: "Postazioni moderne, pulizia impeccabile e atmosfera rilassata per goderti il tuo taglio o la barba senza fretta.",
+    shop_barber_badge: "IL PARRUCCHIERE",
+    shop_barber_title: "Stefano",
+    shop_barber_desc: "Passione per lo stile, precisione sulle sfumature e attenzione vera a ogni cliente: Stefano ascolta cosa vuoi e valorizza il tuo look.",
+    services_title: "Servizi & Listino",
+    services_sub: "Prezzi ufficiali della barberia in Via Canepa 38, Oristano.",
+    srv1_title: "Taglio Capelli",
+    srv1_desc: "Consulenza, sfumatura (skin fade o taper), rifinitura e styling finale.",
+    srv1_meta: "Slot orario: 1 ora",
+    srv2_title: "Barba",
+    srv2_desc: "Modellatura barba, rifinitura precisa a lama e cura finale.",
+    srv2_meta: "Slot orario: 1 ora",
+    srv3_title: "Taglio Capelli + Barba",
+    srv3_desc: "Servizio completo taglio capelli (€15) e barba (€10) in un'unica seduta.",
+    srv3_meta: "Slot orario: 1 ora",
+    gallery_title: "I Nostri Tagli",
+    gallery_sub: "Esempi di stili realizzati in salone da Stefano. Seguici su @ayo_barber_ per vedere gli ultimi tagli.",
+    cut1: "Skin Fade & Line-Up",
+    cut2: "Taper Fade",
+    cut3: "Crop & Texture",
+    cut4: "Taglio + Barba",
+    gallery_ig_btn: "Guarda tutti i tagli su Instagram @ayo_barber_",
+    book_title: "Calendario Prenotazioni",
+    book_sub: "Seleziona un giorno (Mar–Sab) e uno degli orari disponibili. C'è 1 posto all'ora: se vieni con i tuoi amici puoi prenotare lo stesso orario indicando quante persone siete e i loro nomi.",
+    info_hours_lbl: "Orari apertura:",
+    info_hours_val: "Martedì – Sabato: 10:00–13:00 e 16:00–20:30",
+    info_closed_lbl: "Chiuso:",
+    info_closed_val: "Domenica e Lunedì",
+    info_addr_lbl: "Indirizzo:",
+    leg_free: "Libero",
+    leg_pending: "In attesa di conferma",
+    leg_booked: "Confermato / Occupato",
+    lbl_date: "1. Scegli il giorno (Mar–Sab)",
+    err_closed_day: "La barberia è chiusa Domenica e Lunedì. Seleziona un giorno da Martedì a Sabato.",
+    lbl_slots: "2. Scegli l'orario (1 posto ogni ora)",
+    slot_none_selected: "Orario selezionato: nessuno (clicca su un orario libero)",
+    slot_selected_prefix: "Orario selezionato:",
+    slot_free: "Libero",
+    slot_pending: "In attesa",
+    slot_booked: "Occupato",
+    lbl_name: "Il tuo nome e cognome",
+    ph_name: "Es. Marco Rossi",
+    lbl_phone: "Numero di telefono",
+    lbl_people: "Quante persone siete?",
+    opt_p1: "1 persona (solo io)",
+    opt_p2: "2 persone (io + 1 amico)",
+    opt_p3: "3 persone (io + 2 amici)",
+    opt_p4: "4 persone (io + 3 amici)",
+    opt_p5: "5 persone (gruppo amici)",
+    lbl_friends: "Nomi degli amici e servizi richiesti",
+    ph_friends: "Es. Luca (taglio), Andrea (taglio + barba)",
+    lbl_service: "Servizio principale",
+    opt_srv1: "Taglio Capelli (€15)",
+    opt_srv2: "Barba (€10)",
+    opt_srv3: "Taglio Capelli + Barba (€25)",
+    lbl_notes: "Note aggiuntive (opzionale)",
+    ph_notes: "Es. sfumatura bassa...",
+    btn_submit_req: "Invia Richiesta Prenotazione",
+    btn_wa: "Avvisa anche su WhatsApp",
+    contact_title: "Dove Siamo & Contatti",
+    contact_sub: "Ti aspettiamo da Stefano in Via Canepa 38 a Oristano.",
+    cnt_addr_title: "Indirizzo & Orari",
+    cnt_addr_meta: "Mar–Sab: 10:00–13:00 / 16:00–20:30",
+    cnt_phone_title: "Telefono / WhatsApp",
+    cnt_ig_meta: "Foto tagli e novità",
+    booking_guest_notice: "Vuoi salvare e seguire le tue prenotazioni?",
+    booking_guest_link: "Accedi o Registrati",
+    booking_logged_notice: "Stai prenotando come {name} ({email})",
+    booking_logged_link: "Vai al tuo profilo",
+    acc_page_title: "AREA ACCOUNT A-YÒ BARBER",
+    acc_page_sub: "Accedi al tuo profilo o registrati per gestire le prenotazioni da Stefano.",
+    ceo_heading_title: "GESTIONE PRENOTAZIONI • CEO",
+    ceo_heading_sub: "Controlla gli appuntamenti richiesti, accetta o rifiuta e invia subito la notifica WhatsApp al cliente.",
+    acc_tab_login: "Accedi",
+    acc_tab_register: "Registrati",
+    acc_login_title: "Accedi al tuo Account",
+    acc_login_desc: "Inserisci email e password per entrare nella tua area personale.",
+    acc_reg_title: "Crea un Nuovo Account",
+    acc_reg_desc: "Registrati gratuitamente per prenotare più velocemente e seguire i tuoi appuntamenti.",
+    acc_name_lbl: "Nome e Cognome",
+    acc_email_lbl: "Email",
+    acc_phone_lbl: "Numero di Telefono",
+    acc_pass_lbl: "Password",
+    acc_pass2_lbl: "Conferma Password",
+    acc_login_btn: "Accedi",
+    acc_reg_btn: "Completa Registrazione",
+    acc_logged_badge: "ACCOUNT CLIENTE",
+    acc_book_now_btn: "+ Nuova Prenotazione",
+    acc_logout_btn: "Esci dall'Account",
+    acc_bookings_count_lbl: "Le tue prenotazioni",
+    acc_my_bookings_title: "I Miei Appuntamenti",
+    acc_no_bookings: "Non hai ancora effettuato nessuna prenotazione con questo account.",
+    acc_cancel_booking: "Annulla",
+    err_reg_fields: "Compila tutti i campi per creare l'account.",
+    err_reg_pass_short: "La password deve avere almeno 6 caratteri.",
+    err_reg_pass_match: "Le due password non coincidono.",
+    err_reg_exists: "Esiste già un account registrato con questa email. Fai l'accesso.",
+    err_reg_reserved: "Questa email è riservata all'amministrazione.",
+    msg_reg_ok: "Registrazione completata! Accesso effettuato.",
+    err_login_invalid: "Email o password non corretti.",
+    ceo_logged_badge: "PANNELLO CEO • STEFANO",
+    ceo_view_cal: "Vedi Calendario",
+    err_pick_date_slot: "Seleziona prima un giorno aperto (Mar–Sab) e un orario libero.",
+    err_fill_fields: "Compila nome e telefono per inviare la richiesta.",
+    err_slot_taken: "Questo orario non è più libero per la data scelta.",
+    msg_req_sent: "Richiesta inviata per il {date} alle {time}! Riceverai conferma a breve.",
+    msg_wa_opened: "WhatsApp aperto con il riepilogo della prenotazione.",
+    ceo_no_bookings: "Nessuna prenotazione presente al momento.",
+    ceo_accept: "Accetta",
+    ceo_reject: "Rifiuta",
+    ceo_wa_client: "Notifica WhatsApp Cliente",
+    ceo_delete: "Elimina",
+    ceo_status_pending: "In attesa",
+    ceo_status_confirmed: "Confermato",
+    ceo_status_rejected: "Rifiutato",
+    ceo_stats_txt: "Totale: {total} • In attesa: {pending} • Confermati: {confirmed}",
+    ceo_banner_confirmed: "Prenotazione CONFERMATA per {name} ({date} ore {time}). Puoi inviare la notifica WhatsApp al cliente.",
+    ceo_banner_rejected: "Prenotazione RIFIUTATA per {name} ({date} ore {time}). Puoi inviare la notifica WhatsApp al cliente.",
+    ceo_banner_deleted: "Prenotazione eliminata dall'archivio."
+  },
+  en: {
+    nav_shop: "The Shop",
+    nav_services: "Services",
+    nav_gallery: "Cuts",
+    nav_book: "Book Now",
+    nav_contact: "Contact",
+    nav_account: "Log In / Register",
+    nav_my_account: "Account ({name})",
+    nav_ceo_account: "CEO Panel",
+    hero_badge: "VIA CANEPA 38 • ORISTANO",
+    hero_desc: "Clean fades, sharp line-ups and real attention to detail in Oristano. Discover Stefano's barbershop at Via Canepa 38, check our location and book your spot.",
+    hero_where_lbl: "Find us at:",
+    hero_open_maps: "Open in Google Maps ↗",
+    hero_cta_book: "Book Now",
+    hero_cta_account: "Create Account / Log In",
+    hero_cta_profile: "My Profile",
+    hero_cta_ceo: "Manage Bookings",
+    shop_title: "The Shop & Stefano",
+    shop_sub: "See the storefront from outside, the interior vibe and Stefano, the barber at A-Yò Barber.",
+    shop_ext_badge: "OUTSIDE",
+    shop_ext_title: "Entrance at Via Canepa 38",
+    shop_ext_desc: "Easy to reach in central Oristano. Spot the red-and-white A-Yò Barber sign right away.",
+    shop_int_badge: "INSIDE",
+    shop_int_title: "Clean & Welcoming Space",
+    shop_int_desc: "Modern stations, spotless hygiene and a relaxed vibe so you can enjoy your cut or beard without rush.",
+    shop_barber_badge: "THE BARBER",
+    shop_barber_title: "Stefano",
+    shop_barber_desc: "Passion for style, precision on fades and genuine care for every client: Stefano listens to what you want and elevates your look.",
+    services_title: "Services & Prices",
+    services_sub: "Official prices at Via Canepa 38, Oristano.",
+    srv1_title: "Haircut",
+    srv1_desc: "Consultation, fade (skin fade or taper), line-up and styling.",
+    srv1_meta: "Time slot: 1 hour",
+    srv2_title: "Beard Trim",
+    srv2_desc: "Beard shaping, razor-sharp detailing and finishing care.",
+    srv2_meta: "Time slot: 1 hour",
+    srv3_title: "Haircut + Beard",
+    srv3_desc: "Complete haircut (€15) and beard (€10) service in one session.",
+    srv3_meta: "Time slot: 1 hour",
+    gallery_title: "Our Cuts",
+    gallery_sub: "Examples of cuts by Stefano in the shop. Follow @ayo_barber_ for the latest styles.",
+    cut1: "Skin Fade & Line-Up",
+    cut2: "Taper Fade",
+    cut3: "Crop & Texture",
+    cut4: "Haircut + Beard",
+    gallery_ig_btn: "See all cuts on Instagram @ayo_barber_",
+    book_title: "Booking Calendar",
+    book_sub: "Pick a day (Tue–Sat) and an available time slot. There is 1 slot per hour: coming with friends? Book the same time and enter how many people you are plus their names.",
+    info_hours_lbl: "Opening hours:",
+    info_hours_val: "Tuesday – Saturday: 10:00–13:00 and 16:00–20:30",
+    info_closed_lbl: "Closed:",
+    info_closed_val: "Sunday and Monday",
+    info_addr_lbl: "Address:",
+    leg_free: "Available",
+    leg_pending: "Pending approval",
+    leg_booked: "Confirmed / Taken",
+    lbl_date: "1. Choose a day (Tue–Sat)",
+    err_closed_day: "The shop is closed on Sunday and Monday. Please choose Tuesday to Saturday.",
+    lbl_slots: "2. Choose a time slot (1 slot per hour)",
+    slot_none_selected: "Selected time: none (click an available slot)",
+    slot_selected_prefix: "Selected time:",
+    slot_free: "Free",
+    slot_pending: "Pending",
+    slot_booked: "Booked",
+    lbl_name: "Your full name",
+    ph_name: "e.g. Marco Rossi",
+    lbl_phone: "Phone number",
+    lbl_people: "How many people?",
+    opt_p1: "1 person (just me)",
+    opt_p2: "2 people (me + 1 friend)",
+    opt_p3: "3 people (me + 2 friends)",
+    opt_p4: "4 people (me + 3 friends)",
+    opt_p5: "5 people (group of friends)",
+    lbl_friends: "Friends' names and requested services",
+    ph_friends: "e.g. Luca (haircut), Andrea (haircut + beard)",
+    lbl_service: "Main service",
+    opt_srv1: "Haircut (€15)",
+    opt_srv2: "Beard Trim (€10)",
+    opt_srv3: "Haircut + Beard (€25)",
+    lbl_notes: "Extra notes (optional)",
+    ph_notes: "e.g. low skin fade...",
+    btn_submit_req: "Send Booking Request",
+    btn_wa: "Also Notify via WhatsApp",
+    contact_title: "Location & Contact",
+    contact_sub: "We're waiting for you with Stefano at Via Canepa 38, Oristano.",
+    cnt_addr_title: "Address & Hours",
+    cnt_addr_meta: "Tue–Sat: 10:00–13:00 / 16:00–20:30",
+    cnt_phone_title: "Phone / WhatsApp",
+    cnt_ig_meta: "Cuts & news",
+    booking_guest_notice: "Want to save and track your bookings?",
+    booking_guest_link: "Log In or Register",
+    booking_logged_notice: "Booking as {name} ({email})",
+    booking_logged_link: "Go to your profile",
+    acc_page_title: "A-YÒ BARBER ACCOUNT AREA",
+    acc_page_sub: "Log in to your profile or register to manage your bookings with Stefano.",
+    ceo_heading_title: "BOOKING MANAGEMENT • CEO",
+    ceo_heading_sub: "Review requested appointments, accept or reject, and send instant WhatsApp updates to the client.",
+    acc_tab_login: "Log In",
+    acc_tab_register: "Register",
+    acc_login_title: "Log In to Your Account",
+    acc_login_desc: "Enter your email and password to access your personal area.",
+    acc_reg_title: "Create a New Account",
+    acc_reg_desc: "Register for free to book faster and track your appointments.",
+    acc_name_lbl: "Full Name",
+    acc_email_lbl: "Email",
+    acc_phone_lbl: "Phone Number",
+    acc_pass_lbl: "Password",
+    acc_pass2_lbl: "Confirm Password",
+    acc_login_btn: "Log In",
+    acc_reg_btn: "Complete Registration",
+    acc_logged_badge: "CLIENT ACCOUNT",
+    acc_book_now_btn: "+ New Booking",
+    acc_logout_btn: "Log Out",
+    acc_bookings_count_lbl: "Your bookings",
+    acc_my_bookings_title: "My Appointments",
+    acc_no_bookings: "You haven't made any bookings with this account yet.",
+    acc_cancel_booking: "Cancel",
+    err_reg_fields: "Please fill in all fields to create your account.",
+    err_reg_pass_short: "Password must be at least 6 characters long.",
+    err_reg_pass_match: "Passwords do not match.",
+    err_reg_exists: "An account with this email already exists. Please log in.",
+    err_reg_reserved: "This email is reserved for administration.",
+    msg_reg_ok: "Registration complete! You are now logged in.",
+    err_login_invalid: "Incorrect email or password.",
+    ceo_logged_badge: "CEO PANEL • STEFANO",
+    ceo_view_cal: "View Calendar",
+    err_pick_date_slot: "Please select an open day (Tue–Sat) and an available time slot first.",
+    err_fill_fields: "Please fill in your name and phone number.",
+    err_slot_taken: "This time slot is no longer available for the chosen date.",
+    msg_req_sent: "Request sent for {date} at {time}! You will receive confirmation shortly.",
+    msg_wa_opened: "WhatsApp opened with your booking summary.",
+    ceo_no_bookings: "No bookings yet.",
+    ceo_accept: "Accept",
+    ceo_reject: "Reject",
+    ceo_wa_client: "Notify Client on WhatsApp",
+    ceo_delete: "Delete",
+    ceo_status_pending: "Pending",
+    ceo_status_confirmed: "Confirmed",
+    ceo_status_rejected: "Rejected",
+    ceo_stats_txt: "Total: {total} • Pending: {pending} • Confirmed: {confirmed}",
+    ceo_banner_confirmed: "Booking CONFIRMED for {name} ({date} at {time}). You can notify the client via WhatsApp.",
+    ceo_banner_rejected: "Booking REJECTED for {name} ({date} at {time}). You can notify the client via WhatsApp.",
+    ceo_banner_deleted: "Booking removed from archive."
+  },
+  es: {
+    nav_shop: "La Barbería",
+    nav_services: "Servicios",
+    nav_gallery: "Cortes",
+    nav_book: "Reservar",
+    nav_contact: "Contacto",
+    nav_account: "Entrar / Registrarse",
+    nav_my_account: "Cuenta ({name})",
+    nav_ceo_account: "Panel CEO",
+    hero_badge: "VIA CANEPA 38 • ORISTANO",
+    hero_desc: "Degradados limpios, líneas definidas y detalle real en Oristano. Conoce la barbería de Stefano en Via Canepa 38, mira nuestra ubicación y reserva tu cita.",
+    hero_where_lbl: "Encuéntranos en:",
+    hero_open_maps: "Abrir en Google Maps ↗",
+    hero_cta_book: "Reservar Ahora",
+    hero_cta_account: "Crear Cuenta / Entrar",
+    hero_cta_profile: "Mi Perfil",
+    hero_cta_ceo: "Gestionar Reservas",
+    shop_title: "La Barbería & Stefano",
+    shop_sub: "Mira el local por fuera, el interior y a Stefano, el barbero de A-Yò Barber.",
+    shop_ext_badge: "POR FUERA",
+    shop_ext_title: "Entrada en Via Canepa 38",
+    shop_ext_desc: "Fácil de ubicar en el centro de Oristano. Reconoce al instante el cartel rojo y blanco de A-Yò Barber.",
+    shop_int_badge: "POR DENTRO",
+    shop_int_title: "Espacio Cuidado & Acogedor",
+    shop_int_desc: "Sillones modernos, limpieza impecable y buen ambiente para disfrutar tu corte o barba sin prisas.",
+    shop_barber_badge: "EL BARBERO",
+    shop_barber_title: "Stefano",
+    shop_barber_desc: "Pasión por el estilo, precisión en los degradados y atención real a cada cliente: Stefano escucha lo que buscas y potencia tu look.",
+    services_title: "Servicios & Tarifas",
+    services_sub: "Precios oficiales en Via Canepa 38, Oristano.",
+    srv1_title: "Corte de Pelo",
+    srv1_desc: "Asesoría, degradado (skin fade o taper), perfilado y peinado final.",
+    srv1_meta: "Turno: 1 hora",
+    srv2_title: "Barba",
+    srv2_desc: "Perfilado de barba, acabado a navaja y cuidado final.",
+    srv2_meta: "Turno: 1 hora",
+    srv3_title: "Corte de Pelo + Barba",
+    srv3_desc: "Servicio completo de corte (€15) y barba (€10) en una sola cita.",
+    srv3_meta: "Turno: 1 hora",
+    gallery_title: "Nuestros Cortes",
+    gallery_sub: "Ejemplos de estilos hechos por Stefano en el local. Síguenos en @ayo_barber_ para ver más.",
+    cut1: "Skin Fade & Line-Up",
+    cut2: "Taper Fade",
+    cut3: "Crop & Texture",
+    cut4: "Corte + Barba",
+    gallery_ig_btn: "Ver todos los cortes en Instagram @ayo_barber_",
+    book_title: "Calendario de Reservas",
+    book_sub: "Elige un día (Mar–Sáb) y un horario libre. Hay 1 turno por hora: si vienes con amigos puedes reservar la misma hora indicando cuántas personas sois y sus nombres.",
+    info_hours_lbl: "Horario:",
+    info_hours_val: "Martes – Sábado: 10:00–13:00 y 16:00–20:30",
+    info_closed_lbl: "Cerrado:",
+    info_closed_val: "Domingo y Lunes",
+    info_addr_lbl: "Dirección:",
+    leg_free: "Libre",
+    leg_pending: "Pendiente",
+    leg_booked: "Confirmado / Ocupado",
+    lbl_date: "1. Elige el día (Mar–Sáb)",
+    err_closed_day: "Cerramos Domingo y Lunes. Selecciona un día de Martes a Sábado.",
+    lbl_slots: "2. Elige la hora (1 turno cada hora)",
+    slot_none_selected: "Hora elegida: ninguna (pulsa un horario libre)",
+    slot_selected_prefix: "Hora elegida:",
+    slot_free: "Libre",
+    slot_pending: "Pendiente",
+    slot_booked: "Ocupado",
+    lbl_name: "Tu nombre y apellido",
+    ph_name: "Ej. Marco Rossi",
+    lbl_phone: "Teléfono",
+    lbl_people: "¿Cuántas personas sois?",
+    opt_p1: "1 persona (solo yo)",
+    opt_p2: "2 personas (yo + 1 amigo)",
+    opt_p3: "3 personas (yo + 2 amigos)",
+    opt_p4: "4 personas (yo + 3 amigos)",
+    opt_p5: "5 personas (grupo de amigos)",
+    lbl_friends: "Nombres de amigos y servicios",
+    ph_friends: "Ej. Luca (corte), Andrea (corte + barba)",
+    lbl_service: "Servicio principal",
+    opt_srv1: "Corte de Pelo (€15)",
+    opt_srv2: "Barba (€10)",
+    opt_srv3: "Corte de Pelo + Barba (€25)",
+    lbl_notes: "Notas adicionales (opcional)",
+    ph_notes: "Ej. degradado bajo...",
+    btn_submit_req: "Enviar Solicitud de Reserva",
+    btn_wa: "Avisar también por WhatsApp",
+    contact_title: "Ubicación & Contacto",
+    contact_sub: "Te esperamos con Stefano en Via Canepa 38, Oristano.",
+    cnt_addr_title: "Dirección & Horario",
+    cnt_addr_meta: "Mar–Sáb: 10:00–13:00 / 16:00–20:30",
+    cnt_phone_title: "Teléfono / WhatsApp",
+    cnt_ig_meta: "Fotos de cortes y novedades",
+    booking_guest_notice: "¿Quieres guardar y seguir tus reservas?",
+    booking_guest_link: "Entrar o Registrarse",
+    booking_logged_notice: "Reservando como {name} ({email})",
+    booking_logged_link: "Ir a tu perfil",
+    acc_page_title: "ÁREA DE CUENTA A-YÒ BARBER",
+    acc_page_sub: "Inicia sesión en tu perfil o regístrate para gestionar tus reservas con Stefano.",
+    ceo_heading_title: "GESTIÓN DE RESERVAS • CEO",
+    ceo_heading_sub: "Revisa las citas solicitadas, acepta o rechaza y envía el aviso por WhatsApp al cliente.",
+    acc_tab_login: "Iniciar Sesión",
+    acc_tab_register: "Registrarse",
+    acc_login_title: "Accede a tu Cuenta",
+    acc_login_desc: "Introduce tu correo y contraseña para entrar en tu área personal.",
+    acc_reg_title: "Crea una Cuenta Nueva",
+    acc_reg_desc: "Regístrate gratis para reservar más rápido y seguir tus citas.",
+    acc_name_lbl: "Nombre y Apellido",
+    acc_email_lbl: "Correo electrónico",
+    acc_phone_lbl: "Teléfono",
+    acc_pass_lbl: "Contraseña",
+    acc_pass2_lbl: "Confirmar Contraseña",
+    acc_login_btn: "Entrar",
+    acc_reg_btn: "Completar Registro",
+    acc_logged_badge: "CUENTA CLIENTE",
+    acc_book_now_btn: "+ Nueva Reserva",
+    acc_logout_btn: "Cerrar Sesión",
+    acc_bookings_count_lbl: "Tus reservas",
+    acc_my_bookings_title: "Mis Citas",
+    acc_no_bookings: "Todavía no has hecho ninguna reserva con esta cuenta.",
+    acc_cancel_booking: "Cancelar",
+    err_reg_fields: "Rellena todos los campos para crear la cuenta.",
+    err_reg_pass_short: "La contraseña debe tener al menos 6 caracteres.",
+    err_reg_pass_match: "Las contraseñas no coinciden.",
+    err_reg_exists: "Ya existe una cuenta registrada con este correo. Inicia sesión.",
+    err_reg_reserved: "Este correo está reservado para administración.",
+    msg_reg_ok: "¡Registro completado! Sesión iniciada.",
+    err_login_invalid: "Correo o contraseña incorrectos.",
+    ceo_logged_badge: "PANEL CEO • STEFANO",
+    ceo_view_cal: "Ver Calendario",
+    err_pick_date_slot: "Selecciona primero un día abierto (Mar–Sáb) y un horario libre.",
+    err_fill_fields: "Completa tu nombre y teléfono para enviar la solicitud.",
+    err_slot_taken: "Ese horario ya no está libre para la fecha elegida.",
+    msg_req_sent: "¡Solicitud enviada para el {date} a las {time}! Recibirás confirmación pronto.",
+    msg_wa_opened: "WhatsApp abierto con el resumen de tu reserva.",
+    ceo_no_bookings: "No hay reservas todavía.",
+    ceo_accept: "Aceptar",
+    ceo_reject: "Rechazar",
+    ceo_wa_client: "Avisar Cliente por WhatsApp",
+    ceo_delete: "Borrar",
+    ceo_status_pending: "Pendiente",
+    ceo_status_confirmed: "Confirmado",
+    ceo_status_rejected: "Rechazado",
+    ceo_stats_txt: "Total: {total} • Pendientes: {pending} • Confirmados: {confirmed}",
+    ceo_banner_confirmed: "Reserva CONFIRMADA para {name} ({date} a las {time}). Puedes avisar al cliente por WhatsApp.",
+    ceo_banner_rejected: "Reserva RECHAZADA para {name} ({date} a las {time}). Puedes avisar al cliente por WhatsApp.",
+    ceo_banner_deleted: "Reserva eliminada del archivo."
+  }
+};
+
+let currentLang = localStorage.getItem(LANG_KEY) || "it";
+if (!TRANSLATIONS[currentLang]) currentLang = "it";
+
+let selectedSlot = "";
+let ceoBannerMessage = "";
+
+function t(key, vars = {}) {
+  const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.it;
+  let str = dict[key] || TRANSLATIONS.it[key] || key;
+  Object.entries(vars).forEach(([k, v]) => {
+    str = str.replace(`{${k}}`, v);
+  });
+  return str;
+}
+
+function getBookings() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveBookings(list) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+}
+
+function getUsers() {
+  try {
+    const raw = localStorage.getItem(USERS_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveUsers(users) {
+  localStorage.setItem(USERS_KEY, JSON.stringify(users));
+}
+
+function getCurrentUser() {
+  try {
+    const raw = localStorage.getItem(CURRENT_USER_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function setCurrentUser(userObj) {
+  if (!userObj) {
+    localStorage.removeItem(CURRENT_USER_KEY);
+  } else {
+    localStorage.setItem(CURRENT_USER_KEY, JSON.stringify({
+      id: userObj.id,
+      name: userObj.name,
+      email: userObj.email,
+      phone: userObj.phone || "",
+      role: userObj.role || "client"
+    }));
+  }
+}
+
+function isCeoSessionActive() {
+  const user = getCurrentUser();
+  return Boolean(user && user.role === "ceo");
+}
+
+function isClosedDay(dateStr) {
+  if (!dateStr) return false;
+  const parts = dateStr.split("-").map(Number);
+  if (parts.length !== 3) return false;
+  const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+  const day = dt.getDay();
+  return day === 0 || day === 1;
+}
+
+function getNextOpenDateStr() {
+  const d = new Date();
+  for (let i = 0; i < 10; i++) {
+    const cand = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i);
+    const yyyy = cand.getFullYear();
+    const mm = String(cand.getMonth() + 1).padStart(2, "0");
+    const dd = String(cand.getDate()).padStart(2, "0");
+    const str = `${yyyy}-${mm}-${dd}`;
+    if (!isClosedDay(str)) return str;
+  }
+  return "";
+}
+
+function getSlotBooking(dateStr, timeStr) {
+  if (!dateStr || !timeStr) return null;
+  const bookings = getBookings();
+  return bookings.find(
+    (b) => b.date === dateStr && b.time === timeStr && b.status !== "rejected"
+  ) || null;
+}
+
+function applyTheme(theme) {
+  const isLight = theme === "light";
+  document.documentElement.classList.toggle("light", isLight);
+  localStorage.setItem(THEME_KEY, isLight ? "light" : "dark");
+  const btn = document.getElementById("themeToggle");
+  if (btn) btn.textContent = isLight ? "☀️" : "🌙";
+}
+
+function toggleAyoTheme() {
+  const isLight = document.documentElement.classList.contains("light");
+  applyTheme(isLight ? "dark" : "light");
+}
+
+function syncUserUIState() {
+  const user = getCurrentUser();
+  const isCeo = isCeoSessionActive();
+  const navAccountLink = document.getElementById("navAccountLink");
+  const heroAccountCta = document.getElementById("heroAccountCta");
+  const bookingUserNotice = document.getElementById("bookingUserNotice");
+
+  if (navAccountLink) {
+    if (isCeo) {
+      navAccountLink.textContent = t("nav_ceo_account");
+    } else if (user) {
+      const firstName = user.name.split(" ")[0] || user.name;
+      navAccountLink.textContent = t("nav_my_account", { name: firstName });
+    } else {
+      navAccountLink.textContent = t("nav_account");
+    }
+  }
+
+  if (heroAccountCta) {
+    if (isCeo) {
+      heroAccountCta.textContent = t("hero_cta_ceo");
+    } else if (user) {
+      heroAccountCta.textContent = t("hero_cta_profile");
+    } else {
+      heroAccountCta.textContent = t("hero_cta_account");
+    }
+  }
+
+  if (bookingUserNotice) {
+    bookingUserNotice.innerHTML = "";
+    const msgSpan = document.createElement("span");
+    const linkEl = document.createElement("a");
+    linkEl.href = "account.html";
+
+    if (user) {
+      msgSpan.textContent = t("booking_logged_notice", { name: user.name, email: user.email });
+      linkEl.textContent = isCeo ? t("nav_ceo_account") : t("booking_logged_link");
+    } else {
+      msgSpan.textContent = t("booking_guest_notice");
+      linkEl.textContent = t("booking_guest_link");
+    }
+    bookingUserNotice.appendChild(msgSpan);
+    bookingUserNotice.appendChild(linkEl);
+  }
+
+  if (user && !isCeo) {
+    const nameInput = document.getElementById("nome");
+    const phoneInput = document.getElementById("telefono");
+    if (nameInput && !nameInput.value.trim()) nameInput.value = user.name;
+    if (phoneInput && !phoneInput.value.trim()) phoneInput.value = user.phone;
+  }
+
+  renderAccountViews();
+}
+
+function applyLanguage(lang) {
+  currentLang = TRANSLATIONS[lang] ? lang : "it";
+  localStorage.setItem(LANG_KEY, currentLang);
+  document.documentElement.lang = currentLang;
+
+  document.querySelectorAll(".lang-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.lang === currentLang);
+  });
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    el.textContent = t(key);
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-placeholder");
+    el.setAttribute("placeholder", t(key));
+  });
+
+  syncUserUIState();
+  renderSlots();
+  updateSelectedSlotLabel();
+}
+
+function setAyoLang(lang) {
+  applyLanguage(lang);
+}
+
+window.setAyoLang = setAyoLang;
+window.toggleAyoTheme = toggleAyoTheme;
+
+function updateSelectedSlotLabel() {
+  const readout = document.getElementById("selectedSlotDisplay");
+  if (!readout) return;
+  if (!selectedSlot) {
+    readout.textContent = t("slot_none_selected");
+  } else {
+    readout.textContent = `${t("slot_selected_prefix")} ${selectedSlot}`;
+  }
+}
+
+function renderSlots() {
+  const slotsGrid = document.getElementById("slotsGrid");
+  const dateInput = document.getElementById("data");
+  const closedNotice = document.getElementById("dayClosedNotice");
+  if (!slotsGrid || !dateInput) return;
+
+  const dateVal = dateInput.value;
+  const closed = isClosedDay(dateVal);
+
+  if (closedNotice) closedNotice.hidden = !closed;
+  slotsGrid.innerHTML = "";
+
+  if (closed || !dateVal) {
+    selectedSlot = "";
+    updateSelectedSlotLabel();
+    return;
+  }
+
+  TIME_SLOTS.forEach((timeStr) => {
+    const existing = getSlotBooking(dateVal, timeStr);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "slot-btn";
+
+    const timeSpan = document.createElement("span");
+    timeSpan.className = "slot-time";
+    timeSpan.textContent = timeStr;
+
+    const statusSpan = document.createElement("span");
+    statusSpan.className = "slot-status";
+
+    if (!existing) {
+      btn.classList.add("free");
+      if (selectedSlot === timeStr) btn.classList.add("selected");
+      statusSpan.textContent = t("slot_free");
+      btn.addEventListener("click", () => {
+        selectedSlot = timeStr;
+        renderSlots();
+        updateSelectedSlotLabel();
+      });
+    } else if (existing.status === "pending") {
+      btn.classList.add("pending");
+      btn.disabled = true;
+      statusSpan.textContent = t("slot_pending");
+    } else {
+      btn.classList.add("booked");
+      btn.disabled = true;
+      statusSpan.textContent = t("slot_booked");
+    }
+
+    btn.appendChild(timeSpan);
+    btn.appendChild(statusSpan);
+    slotsGrid.appendChild(btn);
+  });
+}
+
+function toggleFriendsField() {
+  const peopleSelect = document.getElementById("persone");
+  const friendsField = document.getElementById("friendsField");
+  if (!peopleSelect || !friendsField) return;
+  friendsField.hidden = Number(peopleSelect.value) <= 1;
+}
+
+function buildClientWaMessage(dataObj) {
+  const lines = [
+    "Ciao A-Yò Barber (Via Canepa 38, Oristano), vorrei prenotare:",
+    `• Giorno: ${dataObj.date}`,
+    `• Orario: ${dataObj.time}`,
+    `• Nome: ${dataObj.name}`,
+    `• Telefono: ${dataObj.phone}`,
+    `• Persone: ${dataObj.people}`,
+    `• Servizio principale: ${dataObj.service}`
+  ];
+  if (dataObj.friends) lines.push(`• Amici / Dettagli gruppo: ${dataObj.friends}`);
+  if (dataObj.notes) lines.push(`• Note: ${dataObj.notes}`);
+  return lines.join("\n");
+}
+
+function buildCeoDecisionWaMessage(booking) {
+  if (booking.status === "confirmed") {
+    return [
+      `Ciao ${booking.name}, qui A-Yò Barber (Via Canepa 38, Oristano)!`,
+      `La tua prenotazione per il ${booking.date} alle ore ${booking.time} (${booking.service}, ${booking.people} pers.) è CONFERMATA.`
+    ].join("\n");
+  }
+  return [
+    `Ciao ${booking.name}, qui A-Yò Barber (Via Canepa 38, Oristano).`,
+    `Purtroppo l'orario del ${booking.date} alle ore ${booking.time} non è disponibile. Contattaci per scegliere un altro orario!`
+  ].join("\n");
+}
+
+function collectBookingForm() {
+  const dateInput = document.getElementById("data");
+  const nameInput = document.getElementById("nome");
+  const phoneInput = document.getElementById("telefono");
+  const peopleSelect = document.getElementById("persone");
+  const friendsInput = document.getElementById("amiciNomi");
+  const serviceSelect = document.getElementById("servizio");
+  const notesInput = document.getElementById("note");
+  const feedback = document.getElementById("formFeedback");
+
+  const dateVal = dateInput ? dateInput.value : "";
+  const nameVal = nameInput ? nameInput.value.trim() : "";
+  const phoneVal = phoneInput ? phoneInput.value.trim() : "";
+  const peopleVal = peopleSelect ? peopleSelect.value : "1";
+  const friendsVal = friendsInput ? friendsInput.value.trim() : "";
+  const serviceVal = serviceSelect ? serviceSelect.value : "";
+  const notesVal = notesInput ? notesInput.value.trim() : "";
+
+  if (!dateVal || isClosedDay(dateVal) || !selectedSlot) {
+    if (feedback) feedback.textContent = t("err_pick_date_slot");
+    return null;
+  }
+  if (!nameVal || !phoneVal) {
+    if (feedback) feedback.textContent = t("err_fill_fields");
+    return null;
+  }
+  if (getSlotBooking(dateVal, selectedSlot)) {
+    if (feedback) feedback.textContent = t("err_slot_taken");
+    renderSlots();
+    return null;
+  }
+
+  const loggedUser = getCurrentUser();
+
+  return {
+    id: String(Date.now()) + "-" + Math.random().toString(36).slice(2, 6),
+    userId: loggedUser ? loggedUser.id : "",
+    userEmail: loggedUser ? loggedUser.email : "",
+    date: dateVal,
+    time: selectedSlot,
+    name: nameVal,
+    phone: phoneVal,
+    people: peopleVal,
+    friends: Number(peopleVal) > 1 ? friendsVal : "",
+    service: serviceVal,
+    notes: notesVal,
+    status: "pending",
+    createdAt: new Date().toISOString()
+  };
+}
+
+function switchAuthTab(mode) {
+  const tabLogin = document.getElementById("tabLoginBtn");
+  const tabReg = document.getElementById("tabRegisterBtn");
+  const loginForm = document.getElementById("userLoginForm");
+  const regForm = document.getElementById("userRegisterForm");
+  if (!tabLogin || !tabReg || !loginForm || !regForm) return;
+
+  const isLogin = mode === "login";
+  tabLogin.classList.toggle("active", isLogin);
+  tabReg.classList.toggle("active", !isLogin);
+  loginForm.hidden = !isLogin;
+  regForm.hidden = isLogin;
+}
+
+function renderAccountViews() {
+  const authContainer = document.getElementById("userAuthContainer");
+  const profileDash = document.getElementById("userProfileDashboard");
+  const ceoDash = document.getElementById("ceoDashboard");
+  const mainTitle = document.getElementById("accountMainTitle");
+  const mainSub = document.getElementById("accountMainSub");
+
+  if (!authContainer && !profileDash && !ceoDash) return;
+
+  const user = getCurrentUser();
+  const isCeo = isCeoSessionActive();
+
+  if (mainTitle && mainSub) {
+    if (isCeo) {
+      mainTitle.textContent = t("ceo_heading_title");
+      mainSub.textContent = t("ceo_heading_sub");
+    } else {
+      mainTitle.textContent = t("acc_page_title");
+      mainSub.textContent = t("acc_page_sub");
+    }
+  }
+
+  if (authContainer) authContainer.hidden = Boolean(user);
+  if (profileDash) profileDash.hidden = !user || isCeo;
+  if (ceoDash) ceoDash.hidden = !isCeo;
+
+  if (isCeo) {
+    renderCeoDashboard();
+    return;
+  }
+
+  if (!user) return;
+
+  const headerName = document.getElementById("profileHeaderName");
+  const emailVal = document.getElementById("profileEmailVal");
+  const phoneVal = document.getElementById("profilePhoneVal");
+  const countVal = document.getElementById("profileBookingsCount");
+  const listEl = document.getElementById("userBookingsList");
+
+  if (headerName) headerName.textContent = user.name;
+  if (emailVal) emailVal.textContent = user.email;
+  if (phoneVal) phoneVal.textContent = user.phone;
+
+  const myBookings = getBookings()
+    .filter((b) => b.userId === user.id || (b.userEmail && b.userEmail.toLowerCase() === user.email.toLowerCase()))
+    .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+
+  if (countVal) countVal.textContent = String(myBookings.length);
+  if (!listEl) return;
+
+  listEl.innerHTML = "";
+  if (!myBookings.length) {
+    const empty = document.createElement("p");
+    empty.className = "ceo-item-sub";
+    empty.textContent = t("acc_no_bookings");
+    listEl.appendChild(empty);
+    return;
+  }
+
+  myBookings.forEach((b) => {
+    const row = document.createElement("div");
+    row.className = "ceo-item";
+
+    const main = document.createElement("div");
+    main.className = "ceo-item-main";
+
+    const title = document.createElement("div");
+    title.className = "ceo-item-title";
+
+    const pill = document.createElement("span");
+    pill.className = `status-pill st-${b.status}`;
+    pill.textContent =
+      b.status === "confirmed"
+        ? t("ceo_status_confirmed")
+        : b.status === "rejected"
+        ? t("ceo_status_rejected")
+        : t("ceo_status_pending");
+
+    title.textContent = `${b.date} • ${b.time} — ${b.service} (${b.people} pers.) `;
+    title.appendChild(pill);
+
+    const details = [
+      b.friends ? `Gruppo: ${b.friends}` : "",
+      b.notes ? `Note: ${b.notes}` : ""
+    ].filter(Boolean).join(" | ");
+
+    const sub = document.createElement("div");
+    sub.className = "ceo-item-sub";
+    sub.textContent = details || `Tel: ${b.phone}`;
+
+    main.appendChild(title);
+    main.appendChild(sub);
+    row.appendChild(main);
+
+    if (b.status === "pending") {
+      const actions = document.createElement("div");
+      actions.className = "ceo-actions";
+      const cancelBtn = document.createElement("button");
+      cancelBtn.type = "button";
+      cancelBtn.className = "btn-small btn-reject";
+      cancelBtn.textContent = t("acc_cancel_booking");
+      cancelBtn.addEventListener("click", () => {
+        const updated = getBookings().filter((item) => item.id !== b.id);
+        saveBookings(updated);
+        renderAccountViews();
+      });
+      actions.appendChild(cancelBtn);
+      row.appendChild(actions);
+    }
+
+    listEl.appendChild(row);
+  });
+}
+
+function renderCeoDashboard() {
+  const listEl = document.getElementById("ceoBookingsList");
+  const statsEl = document.getElementById("ceoStats");
+  const bannerEl = document.getElementById("ceoActionBanner");
+  if (!listEl || !isCeoSessionActive()) return;
+
+  if (bannerEl) {
+    bannerEl.hidden = !ceoBannerMessage;
+    bannerEl.textContent = ceoBannerMessage;
+  }
+
+  const bookings = getBookings().sort((a, b) =>
+    `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`)
+  );
+
+  const pendingCount = bookings.filter((b) => b.status === "pending").length;
+  const confirmedCount = bookings.filter((b) => b.status === "confirmed").length;
+
+  if (statsEl) {
+    statsEl.textContent = t("ceo_stats_txt", {
+      total: bookings.length,
+      pending: pendingCount,
+      confirmed: confirmedCount
+    });
+  }
+
+  listEl.innerHTML = "";
+  if (!bookings.length) {
+    const empty = document.createElement("p");
+    empty.className = "ceo-item-sub";
+    empty.textContent = t("ceo_no_bookings");
+    listEl.appendChild(empty);
+    return;
+  }
+
+  bookings.forEach((b) => {
+    const row = document.createElement("div");
+    row.className = "ceo-item";
+
+    const main = document.createElement("div");
+    main.className = "ceo-item-main";
+
+    const title = document.createElement("div");
+    title.className = "ceo-item-title";
+
+    const pill = document.createElement("span");
+    pill.className = `status-pill st-${b.status}`;
+    pill.textContent =
+      b.status === "confirmed"
+        ? t("ceo_status_confirmed")
+        : b.status === "rejected"
+        ? t("ceo_status_rejected")
+        : t("ceo_status_pending");
+
+    title.textContent = `${b.date} • ${b.time} — ${b.name} (${b.people} pers.) `;
+    title.appendChild(pill);
+
+    const details = [
+      `${b.service}`,
+      `Tel: ${b.phone}`,
+      b.userEmail ? `Account: ${b.userEmail}` : "",
+      b.friends ? `Gruppo: ${b.friends}` : "",
+      b.notes ? `Note: ${b.notes}` : ""
+    ]
+      .filter(Boolean)
+      .join(" | ");
+
+    const sub = document.createElement("div");
+    sub.className = "ceo-item-sub";
+    sub.textContent = details;
+
+    main.appendChild(title);
+    main.appendChild(sub);
+
+    const actions = document.createElement("div");
+    actions.className = "ceo-actions";
+
+    const acceptBtn = document.createElement("button");
+    acceptBtn.type = "button";
+    acceptBtn.className = "btn-small btn-accept";
+    acceptBtn.textContent = t("ceo_accept");
+    acceptBtn.addEventListener("click", () => {
+      const updated = getBookings().map((item) =>
+        item.id === b.id ? { ...item, status: "confirmed" } : item
+      );
+      saveBookings(updated);
+      ceoBannerMessage = t("ceo_banner_confirmed", {
+        name: b.name,
+        date: b.date,
+        time: b.time
+      });
+      renderCeoDashboard();
+      renderSlots();
+    });
+
+    const rejectBtn = document.createElement("button");
+    rejectBtn.type = "button";
+    rejectBtn.className = "btn-small btn-reject";
+    rejectBtn.textContent = t("ceo_reject");
+    rejectBtn.addEventListener("click", () => {
+      const updated = getBookings().map((item) =>
+        item.id === b.id ? { ...item, status: "rejected" } : item
+      );
+      saveBookings(updated);
+      ceoBannerMessage = t("ceo_banner_rejected", {
+        name: b.name,
+        date: b.date,
+        time: b.time
+      });
+      renderCeoDashboard();
+      renderSlots();
+    });
+
+    const waBtn = document.createElement("button");
+    waBtn.type = "button";
+    waBtn.className = "btn-small btn-wa-notify";
+    waBtn.textContent = t("ceo_wa_client");
+    waBtn.addEventListener("click", () => {
+      const latest = getBookings().find((item) => item.id === b.id) || b;
+      const cleanPhone = (latest.phone || "").replace(/[^0-9]/g, "");
+      const msg = encodeURIComponent(buildCeoDecisionWaMessage(latest));
+      const url = cleanPhone
+        ? `https://wa.me/${cleanPhone}?text=${msg}`
+        : `https://wa.me/?text=${msg}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "btn-small";
+    delBtn.textContent = t("ceo_delete");
+    delBtn.addEventListener("click", () => {
+      const updated = getBookings().filter((item) => item.id !== b.id);
+      saveBookings(updated);
+      ceoBannerMessage = t("ceo_banner_deleted");
+      renderCeoDashboard();
+      renderSlots();
+    });
+
+    actions.appendChild(acceptBtn);
+    actions.appendChild(rejectBtn);
+    actions.appendChild(waBtn);
+    actions.appendChild(delBtn);
+
+    row.appendChild(main);
+    row.appendChild(actions);
+    listEl.appendChild(row);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+
+  const yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+  });
+
+  const themeBtn = document.getElementById("themeToggle");
+  if (themeBtn) themeBtn.addEventListener("click", toggleAyoTheme);
+
+  const tabLoginBtn = document.getElementById("tabLoginBtn");
+  const tabRegisterBtn = document.getElementById("tabRegisterBtn");
+  if (tabLoginBtn) tabLoginBtn.addEventListener("click", () => switchAuthTab("login"));
+  if (tabRegisterBtn) tabRegisterBtn.addEventListener("click", () => switchAuthTab("register"));
+
+  const userRegisterForm = document.getElementById("userRegisterForm");
+  const userRegisterFeedback = document.getElementById("userRegisterFeedback");
+  if (userRegisterForm) {
+    userRegisterForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim().toLowerCase();
+      const phone = document.getElementById("regPhone").value.trim();
+      const pass = document.getElementById("regPassword").value;
+      const pass2 = document.getElementById("regPasswordConfirm").value;
+
+      if (!name || !email || !phone || !pass) {
+        userRegisterFeedback.classList.add("error-text");
+        userRegisterFeedback.textContent = t("err_reg_fields");
+        return;
+      }
+      if (email === CEO_EMAIL.toLowerCase()) {
+        userRegisterFeedback.classList.add("error-text");
+        userRegisterFeedback.textContent = t("err_reg_reserved");
+        return;
+      }
+      if (pass.length < 6) {
+        userRegisterFeedback.classList.add("error-text");
+        userRegisterFeedback.textContent = t("err_reg_pass_short");
+        return;
+      }
+      if (pass !== pass2) {
+        userRegisterFeedback.classList.add("error-text");
+        userRegisterFeedback.textContent = t("err_reg_pass_match");
+        return;
+      }
+
+      const users = getUsers();
+      if (users.some((u) => u.email.toLowerCase() === email)) {
+        userRegisterFeedback.classList.add("error-text");
+        userRegisterFeedback.textContent = t("err_reg_exists");
+        return;
+      }
+
+      const newUser = {
+        id: "usr-" + String(Date.now()),
+        name,
+        email,
+        phone,
+        password: pass,
+        role: "client",
+        createdAt: new Date().toISOString()
+      };
+      users.push(newUser);
+      saveUsers(users);
+      setCurrentUser(newUser);
+
+      userRegisterFeedback.classList.remove("error-text");
+      userRegisterFeedback.textContent = t("msg_reg_ok");
+      userRegisterForm.reset();
+      syncUserUIState();
+    });
+  }
+
+  const userLoginForm = document.getElementById("userLoginForm");
+  const userLoginFeedback = document.getElementById("userLoginFeedback");
+  if (userLoginForm) {
+    userLoginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("loginPassword").value;
+
+      // Controllo se l'accesso è effettuato con l'Account CEO
+      if (email === CEO_EMAIL.toLowerCase() && pass === CEO_PASS) {
+        userLoginFeedback.textContent = "";
+        ceoBannerMessage = "";
+        setCurrentUser({
+          id: "ceo-admin",
+          name: CEO_NAME,
+          email: CEO_EMAIL,
+          phone: "",
+          role: "ceo"
+        });
+        userLoginForm.reset();
+        syncUserUIState();
+        return;
+      }
+
+      // Altrimenti controllo tra gli account clienti registrati
+      const users = getUsers();
+      const found = users.find(
+        (u) => u.email.toLowerCase() === email && u.password === pass
+      );
+
+      if (!found) {
+        userLoginFeedback.textContent = t("err_login_invalid");
+        return;
+      }
+
+      userLoginFeedback.textContent = "";
+      setCurrentUser({ ...found, role: "client" });
+      userLoginForm.reset();
+      syncUserUIState();
+    });
+  }
+
+  const handleLogout = () => {
+    setCurrentUser(null);
+    ceoBannerMessage = "";
+    syncUserUIState();
+  };
+
+  const userLogoutBtn = document.getElementById("userLogoutBtn");
+  if (userLogoutBtn) userLogoutBtn.addEventListener("click", handleLogout);
+
+  const ceoLogoutBtn = document.getElementById("ceoLogoutBtn");
+  if (ceoLogoutBtn) ceoLogoutBtn.addEventListener("click", handleLogout);
+
+  // Calendario e prenotazione
+  const dateInput = document.getElementById("data");
+  if (dateInput) {
+    const todayStr = new Date().toISOString().split("T")[0];
+    dateInput.min = todayStr;
+    dateInput.value = getNextOpenDateStr();
+    dateInput.addEventListener("change", () => {
+      selectedSlot = "";
+      renderSlots();
+      updateSelectedSlotLabel();
+    });
+  }
+
+  const peopleSelect = document.getElementById("persone");
+  if (peopleSelect) {
+    peopleSelect.addEventListener("change", toggleFriendsField);
+    toggleFriendsField();
+  }
+
+  const bookingForm = document.getElementById("bookingForm");
+  const feedback = document.getElementById("formFeedback");
+
+  if (bookingForm) {
+    bookingForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entry = collectBookingForm();
+      if (!entry) return;
+
+      const list = getBookings();
+      list.push(entry);
+      saveBookings(list);
+
+      if (feedback) {
+        feedback.textContent = t("msg_req_sent", {
+          date: entry.date,
+          time: entry.time
+        });
+      }
+
+      selectedSlot = "";
+      renderSlots();
+      updateSelectedSlotLabel();
+      bookingForm.reset();
+      syncUserUIState();
+      toggleFriendsField();
+    });
+  }
+
+  const waBtn = document.getElementById("sendWhatsApp");
+  if (waBtn) {
+    waBtn.addEventListener("click", () => {
+      const entry = collectBookingForm();
+      if (!entry) return;
+
+      const list = getBookings();
+      if (!list.some((x) => x.date === entry.date && x.time === entry.time && x.name === entry.name)) {
+        list.push(entry);
+        saveBookings(list);
+      }
+
+      const text = encodeURIComponent(buildClientWaMessage(entry));
+      window.open(`https://wa.me/${SHOP_WHATSAPP}?text=${text}`, "_blank", "noopener,noreferrer");
+      if (feedback) feedback.textContent = t("msg_wa_opened");
+
+      selectedSlot = "";
+      renderSlots();
+      updateSelectedSlotLabel();
+      syncUserUIState();
+    });
+  }
+
+  applyLanguage(currentLang);
+  renderSlots();
+  syncUserUIState();
+});
