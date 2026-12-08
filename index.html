@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f0f12" />
+  <title>A-Yò Barber | Via Canepa 38, Oristano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=13" />
+</head>
+<body class="has-mobile-bar">
+  <header class="topbar">
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <span class="brand-badge-icon" aria-hidden="true">AY</span>
+        <span>A-YÒ <strong>BARBER</strong></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Menu principale">
+        <a href="#salone" data-i18n="nav_shop">Il Salone</a>
+        <a href="#servizi" data-i18n="nav_services">Servizi</a>
+        <a href="#galleria" data-i18n="nav_gallery">Tagli</a>
+        <a href="#prenota" class="btn-nav" data-i18n="nav_book">Prenota</a>
+        <a href="#contatti" data-i18n="nav_contact">Contatti</a>
+        <a href="account.html" id="navAccountLink" class="account-nav-btn" data-i18n="nav_account">Accedi / Registrati</a>
+      </nav>
+
+      <div class="controls">
+        <div class="lang-switch" role="group" aria-label="Seleziona lingua">
+          <button type="button" class="lang-btn active" data-lang="it" onclick="window.setAyoLang && window.setAyoLang('it')">IT</button>
+          <button type="button" class="lang-btn" data-lang="en" onclick="window.setAyoLang && window.setAyoLang('en')">EN</button>
+          <button type="button" class="lang-btn" data-lang="es" onclick="window.setAyoLang && window.setAyoLang('es')">ES</button>
+        </div>
+        <button type="button" id="themeToggle" class="theme-btn" aria-label="Cambia tema chiaro/scuro" title="Cambia tema" onclick="window.toggleAyoTheme && window.toggleAyoTheme()">
+          🌙
+        </button>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Apri menu" aria-expanded="false" aria-controls="mobileDrawer">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="#salone" class="mobile-drawer-link" data-i18n="nav_shop">Il Salone</a>
+        <a href="#servizi" class="mobile-drawer-link" data-i18n="nav_services">Servizi</a>
+        <a href="#galleria" class="mobile-drawer-link" data-i18n="nav_gallery">Tagli</a>
+        <a href="#prenota" class="mobile-drawer-link" data-i18n="nav_book">Prenota</a>
+        <a href="#contatti" class="mobile-drawer-link" data-i18n="nav_contact">Contatti</a>
+        <a href="account.html" id="drawerAccountLink" class="mobile-drawer-link mobile-drawer-account" data-i18n="nav_account">Accedi / Registrati</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="badge-red" data-i18n="hero_badge">VIA CANEPA 38 • ORISTANO</span>
+          <h1>A-YÒ BARBER</h1>
+          <p class="hero-desc" data-i18n="hero_desc">
+            Sfumature pulite, linee definite e cura del dettaglio nel cuore di Oristano. Scopri il salone di Stefano in Via Canepa 38, guarda dove siamo e prenota subito la tua seduta da telefono o PC.
+          </p>
+
+          <div class="hero-location-bar">
+            <div>
+              <strong data-i18n="hero_where_lbl">Dove ci trovi:</strong>
+              <span>Via Canepa 38, 09170 Oristano (OR)</span>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Via+Canepa+38+Oristano" target="_blank" rel="noopener noreferrer" class="btn-map-link" data-i18n="hero_open_maps">
+              Apri su Google Maps ↗
+            </a>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#prenota" class="btn btn-primary" data-i18n="hero_cta_book">Prenota Ora</a>
+            <a href="account.html" id="heroAccountCta" class="btn btn-outline" data-i18n="hero_cta_account">Crea Account / Accedi</a>
+          </div>
+        </div>
+
+        <div class="hero-visual-stack">
+          <div class="hero-shop-card">
+            <img src="le%20foto/salone-esterno.jpg?v=13" alt="Esterno A-Yò Barber Via Canepa 38 Oristano" class="hero-photo" />
+            <div class="hero-shop-caption">
+              <span class="brand-badge-icon mini" aria-hidden="true">AY</span>
+              <div>
+                <strong>A-Yò Barber</strong>
+                <span>Via Canepa 38 • Oristano</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-map-card">
+            <iframe
+              title="Mappa A-Yò Barber Via Canepa 38 Oristano"
+              src="https://maps.google.com/maps?q=Via%20Canepa%2038,%2009170%20Oristano%20OR&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="salone" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="shop_title">Il Salone &amp; Stefano</h2>
+          <p data-i18n="shop_sub">Conosci il locale da fuori, l'ambiente interno e Stefano, il parrucchiere di A-Yò Barber.</p>
+        </div>
+
+        <div class="shop-showcase-grid">
+          <article class="shop-card">
+            <img src="le%20foto/salone-esterno.jpg?v=13" alt="Ingresso di A-Yò Barber in Via Canepa 38 a Oristano" />
+            <div class="shop-card-body">
+              <span class="badge-red" data-i18n="shop_ext_badge">DA FUORI</span>
+              <h3 data-i18n="shop_ext_title">Ingresso in Via Canepa 38</h3>
+              <p data-i18n="shop_ext_desc">Facile da raggiungere nel centro di Oristano. Riconosci subito l'insegna rosso-bianca di A-Yò Barber.</p>
+            </div>
+          </article>
+
+          <article class="shop-card">
+            <img src="le%20foto/salone-interno.jpg?v=13" alt="Interno del salone A-Yò Barber in Via Canepa 38" />
+            <div class="shop-card-body">
+              <span class="badge-red" data-i18n="shop_int_badge">DA DENTRO</span>
+              <h3 data-i18n="shop_int_title">Ambiente Curato &amp; Accogliente</h3>
+              <p data-i18n="shop_int_desc">Postazioni moderne, pulizia impeccabile e atmosfera rilassata per goderti il tuo taglio o la barba senza fretta.</p>
+            </div>
+          </article>
+
+          <article class="shop-card shop-card-stefano">
+            <img src="le%20foto/stefano.jpg?v=13" alt="Stefano, parrucchiere e titolare di A-Yò Barber" />
+            <div class="shop-card-body">
+              <span class="badge-red" data-i18n="shop_barber_badge">IL PARRUCCHIERE</span>
+              <h3 data-i18n="shop_barber_title">Stefano</h3>
+              <p data-i18n="shop_barber_desc">Passione per lo stile, precisione sulle sfumature e attenzione vera a ogni cliente: Stefano ascolta cosa vuoi e valorizza il tuo look.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="servizi" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="services_title">Servizi &amp; Listino</h2>
+          <p data-i18n="services_sub">Prezzi ufficiali della barberia in Via Canepa 38, Oristano.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-top">
+              <h3 data-i18n="srv1_title">Taglio Capelli</h3>
+              <span class="price">€ 15</span>
+            </div>
+            <p data-i18n="srv1_desc">Consulenza, sfumatura (skin fade o taper), rifinitura e styling finale.</p>
+            <span class="meta" data-i18n="srv1_meta">Slot orario: 1 ora</span>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3 data-i18n="srv2_title">Barba</h3>
+              <span class="price">€ 10</span>
+            </div>
+            <p data-i18n="srv2_desc">Modellatura barba, rifinitura precisa a lama e cura finale.</p>
+            <span class="meta" data-i18n="srv2_meta">Slot orario: 1 ora</span>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <h3 data-i18n="srv3_title">Taglio Capelli + Barba</h3>
+              <span class="price">€ 25</span>
+            </div>
+            <p data-i18n="srv3_desc">Servizio completo taglio capelli (€15) e barba (€10) in un'unica seduta.</p>
+            <span class="meta" data-i18n="srv3_meta">Slot orario: 1 ora</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="galleria" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="gallery_title">I Nostri Tagli</h2>
+          <p data-i18n="gallery_sub">
+            Esempi di stili realizzati in salone da Stefano. Seguici su @ayo_barber_ per vedere gli ultimi tagli.
+          </p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="photo-card">
+            <img src="le%20foto/taglio-1.jpg?v=13" alt="Taglio skin fade e line-up" />
+            <figcaption data-i18n="cut1">Skin Fade &amp; Line-Up</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="le%20foto/taglio-2.jpg?v=13" alt="Taglio taper fade" />
+            <figcaption data-i18n="cut2">Taper Fade</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="le%20foto/taglio-3.jpg?v=13" alt="Taglio crop e texture" />
+            <figcaption data-i18n="cut3">Crop &amp; Texture</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="le%20foto/taglio-4.jpg?v=13" alt="Taglio capelli e barba" />
+            <figcaption data-i18n="cut4">Taglio + Barba</figcaption>
+          </figure>
+        </div>
+        <div class="center-cta">
+          <a href="https://www.instagram.com/ayo_barber_/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-i18n="gallery_ig_btn">
+            Guarda tutti i tagli su Instagram @ayo_barber_
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="prenota" class="section">
+      <div class="container booking-wrap">
+        <div class="booking-info">
+          <h2 data-i18n="book_title">Calendario Prenotazioni</h2>
+          <p data-i18n="book_sub">
+            Seleziona un giorno (Mar–Sab) e uno degli orari disponibili. C'è 1 posto all'ora: se vieni con i tuoi amici puoi prenotare lo stesso orario indicando quante persone siete e i loro nomi.
+          </p>
+          <ul class="info-list">
+            <li><strong data-i18n="info_hours_lbl">Orari apertura:</strong> <span data-i18n="info_hours_val">Martedì – Sabato: 10:00–13:00 e 16:00–20:30</span></li>
+            <li><strong data-i18n="info_closed_lbl">Chiuso:</strong> <span data-i18n="info_closed_val">Domenica e Lunedì</span></li>
+            <li><strong data-i18n="info_addr_lbl">Indirizzo:</strong> <span>Via Canepa 38, Oristano</span></li>
+            <li><strong>Instagram:</strong> @ayo_barber_</li>
+          </ul>
+          <div class="legend-box">
+            <span class="legend-item"><i class="dot dot-free"></i> <span data-i18n="leg_free">Libero</span></span>
+            <span class="legend-item"><i class="dot dot-pending"></i> <span data-i18n="leg_pending">In attesa di conferma</span></span>
+            <span class="legend-item"><i class="dot dot-booked"></i> <span data-i18n="leg_booked">Confermato / Occupato</span></span>
+          </div>
+        </div>
+
+        <div class="booking-card-box">
+          <div id="bookingUserNotice" class="user-booking-banner"></div>
+
+          <div class="calendar-controls">
+            <div class="field">
+              <label for="data" data-i18n="lbl_date">1. Scegli il giorno (Mar–Sab)</label>
+              <input type="date" id="data" name="data" required />
+            </div>
+            <p id="dayClosedNotice" class="closed-notice" hidden data-i18n="err_closed_day">
+              La barberia è chiusa Domenica e Lunedì. Seleziona un giorno da Martedì a Sabato.
+            </p>
+            <div class="slots-section">
+              <span class="slots-title" data-i18n="lbl_slots">2. Scegli l'orario (1 posto ogni ora)</span>
+              <div id="slotsGrid" class="slots-grid" role="radiogroup" aria-label="Orari disponibili"></div>
+              <p id="selectedSlotDisplay" class="selected-slot-readout" data-i18n="slot_none_selected">Orario selezionato: nessuno (clicca su un orario libero)</p>
+            </div>
+          </div>
+
+          <form id="bookingForm" class="booking-form">
+            <div class="field">
+              <label for="nome" data-i18n="lbl_name">Il tuo nome e cognome</label>
+              <input type="text" id="nome" name="nome" data-i18n-placeholder="ph_name" placeholder="Es. Marco Rossi" required />
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="telefono" data-i18n="lbl_phone">Numero di telefono</label>
+                <input type="tel" id="telefono" name="telefono" inputmode="tel" autocomplete="tel" placeholder="+39 333 1234567" required />
+              </div>
+
+              <div class="field">
+                <label for="persone" data-i18n="lbl_people">Quante persone siete?</label>
+                <select id="persone" name="persone">
+                  <option value="1" data-i18n="opt_p1">1 persona (solo io)</option>
+                  <option value="2" data-i18n="opt_p2">2 persone (io + 1 amico)</option>
+                  <option value="3" data-i18n="opt_p3">3 persone (io + 2 amici)</option>
+                  <option value="4" data-i18n="opt_p4">4 persone (io + 3 amici)</option>
+                  <option value="5" data-i18n="opt_p5">5 persone (gruppo amici)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="friendsField" class="field" hidden>
+              <label for="amiciNomi" data-i18n="lbl_friends">Nomi degli amici e servizi richiesti</label>
+              <input type="text" id="amiciNomi" name="amiciNomi" data-i18n-placeholder="ph_friends" placeholder="Es. Luca (taglio), Andrea (taglio + barba)" />
+            </div>
+
+            <div class="field">
+              <label for="servizio" data-i18n="lbl_service">Servizio principale</label>
+              <select id="servizio" name="servizio" required>
+                <option value="Taglio Capelli (€15)" data-i18n="opt_srv1">Taglio Capelli (€15)</option>
+                <option value="Barba (€10)" data-i18n="opt_srv2">Barba (€10)</option>
+                <option value="Taglio Capelli + Barba (€25)" data-i18n="opt_srv3">Taglio Capelli + Barba (€25)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="note" data-i18n="lbl_notes">Note aggiuntive (opzionale)</label>
+              <textarea id="note" name="note" rows="2" data-i18n-placeholder="ph_notes" placeholder="Es. sfumatura bassa..."></textarea>
+            </div>
+
+            <div class="form-buttons">
+              <button type="submit" class="btn btn-primary" data-i18n="btn_submit_req">Invia Richiesta Prenotazione</button>
+              <button type="button" id="sendWhatsApp" class="btn btn-outline" data-i18n="btn_wa">Avvisa anche su WhatsApp</button>
+            </div>
+            <p id="formFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="contatti" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="contact_title">Dove Siamo &amp; Contatti</h2>
+          <p data-i18n="contact_sub">Ti aspettiamo da Stefano in Via Canepa 38 a Oristano.</p>
+        </div>
+        <div class="grid-3 contact-grid">
+          <div class="card">
+            <h3 data-i18n="cnt_addr_title">Indirizzo &amp; Orari</h3>
+            <p><strong>Via Canepa 38, Oristano</strong></p>
+            <span class="meta" data-i18n="cnt_addr_meta">Mar–Sab: 10:00–13:00 / 16:00–20:30</span>
+          </div>
+
+          <div class="card">
+            <h3 data-i18n="cnt_phone_title">Telefono / WhatsApp</h3>
+            <p><a href="tel:+393330000000">+39 333 000 0000</a></p>
+            <span class="meta">Email: <a href="mailto:info@ayobarber.it">info@ayobarber.it</a></span>
+          </div>
+
+          <div class="card">
+            <h3>Instagram</h3>
+            <p>
+              <a href="https://www.instagram.com/ayo_barber_/" target="_blank" rel="noopener noreferrer">
+                @ayo_barber_
+              </a>
+            </p>
+            <span class="meta" data-i18n="cnt_ig_meta">Foto tagli e novità</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-wrap">
+      <div class="footer-brand">
+        <span class="brand-badge-icon mini" aria-hidden="true">AY</span>
+        <span>© <span id="year"></span> A-Yò Barber • Via Canepa 38, Oristano</span>
+      </div>
+      <a href="https://www.instagram.com/ayo_barber_/" target="_blank" rel="noopener noreferrer">Instagram @ayo_barber_</a>
+    </div>
+  </footer>
+
+  <div class="mobile-bottom-bar" role="navigation" aria-label="Azioni rapide mobile">
+    <a href="#prenota" class="mbb-btn mbb-primary" data-i18n="mbb_book">Prenota Ora</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=Via+Canepa+38+Oristano" target="_blank" rel="noopener noreferrer" class="mbb-btn mbb-secondary" data-i18n="mbb_map">Mappa</a>
+    <a href="account.html" id="mbbAccountLink" class="mbb-btn mbb-secondary" data-i18n="mbb_account">Account</a>
+  </div>
+
+  <script src="script.js?v=13"></script>
+</body>
+</html>
