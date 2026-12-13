@@ -472,9 +472,9 @@ let selectedSlot = "";
 let ceoBannerMessage = "";
 
 const EXTRA_TRANSLATIONS = {
-  it: { acc_logged_badge: "Account cliente", ceo_logged_badge: "Pannello di Stefano", acc_page_title: "Il tuo account", ceo_heading_title: "Gestione prenotazioni", lbl_group: "Gruppo", lbl_note: "Note", lbl_tel: "Tel", people_short: "pers.", slot_past: "Passato", err_privacy: "Devi accettare l'informativa privacy per continuare.", privacy_lbl: "Acconsento al trattamento dei miei dati (nome e telefono) solo per gestire la prenotazione.", back_home: "← Torna al sito principale", msg_cancel_confirm: "Vuoi davvero annullare questa prenotazione?", msg_delete_confirm: "Eliminare definitivamente questa prenotazione?" },
-  en: { acc_logged_badge: "Client account", ceo_logged_badge: "Stefano's panel", acc_page_title: "Your account", ceo_heading_title: "Booking management", lbl_group: "Group", lbl_note: "Notes", lbl_tel: "Phone", people_short: "ppl", slot_past: "Past", err_privacy: "Please accept the privacy notice to continue.", privacy_lbl: "I agree to the processing of my data (name and phone) only to manage the booking.", back_home: "← Back to main site", msg_cancel_confirm: "Do you really want to cancel this booking?", msg_delete_confirm: "Permanently delete this booking?" },
-  es: { acc_logged_badge: "Cuenta cliente", ceo_logged_badge: "Panel de Stefano", acc_page_title: "Tu cuenta", ceo_heading_title: "Gestión de reservas", lbl_group: "Grupo", lbl_note: "Notas", lbl_tel: "Tel", people_short: "pers.", slot_past: "Pasado", err_privacy: "Debes aceptar la política de privacidad para continuar.", privacy_lbl: "Acepto el tratamiento de mis datos (nombre y teléfono) solo para gestionar la reserva.", back_home: "← Volver al sitio principal", msg_cancel_confirm: "¿Seguro que quieres cancelar esta reserva?", msg_delete_confirm: "¿Borrar definitivamente esta reserva?" }
+  it: { ceo_tab_cal: "Calendario", ceo_tab_list: "Elenco", ceo_this_week: "Questa settimana", ceo_week_summary: "{n} prenotazioni, {free} orari liberi", ceo_to_confirm: "Da confermare ({n})", ceo_day_count: "{n} prenotazioni", ceo_day_one: "1 prenotazione", ceo_detail_hint: "Tocca una prenotazione nel calendario per vedere i dettagli e accettarla o rifiutarla.", acc_logged_badge: "Account cliente", ceo_logged_badge: "Pannello di Stefano", acc_page_title: "Il tuo account", ceo_heading_title: "Gestione prenotazioni", lbl_group: "Gruppo", lbl_note: "Note", lbl_tel: "Tel", people_short: "pers.", slot_past: "Passato", err_privacy: "Devi accettare l'informativa privacy per continuare.", privacy_lbl: "Acconsento al trattamento dei miei dati (nome e telefono) solo per gestire la prenotazione.", back_home: "← Torna al sito principale", msg_cancel_confirm: "Vuoi davvero annullare questa prenotazione?", msg_delete_confirm: "Eliminare definitivamente questa prenotazione?" },
+  en: { ceo_tab_cal: "Calendar", ceo_tab_list: "List", ceo_this_week: "This week", ceo_week_summary: "{n} bookings, {free} free slots", ceo_to_confirm: "To confirm ({n})", ceo_day_count: "{n} bookings", ceo_day_one: "1 booking", ceo_detail_hint: "Tap a booking in the calendar to see its details and accept or reject it.", acc_logged_badge: "Client account", ceo_logged_badge: "Stefano's panel", acc_page_title: "Your account", ceo_heading_title: "Booking management", lbl_group: "Group", lbl_note: "Notes", lbl_tel: "Phone", people_short: "ppl", slot_past: "Past", err_privacy: "Please accept the privacy notice to continue.", privacy_lbl: "I agree to the processing of my data (name and phone) only to manage the booking.", back_home: "← Back to main site", msg_cancel_confirm: "Do you really want to cancel this booking?", msg_delete_confirm: "Permanently delete this booking?" },
+  es: { ceo_tab_cal: "Calendario", ceo_tab_list: "Lista", ceo_this_week: "Esta semana", ceo_week_summary: "{n} reservas, {free} horas libres", ceo_to_confirm: "Por confirmar ({n})", ceo_day_count: "{n} reservas", ceo_day_one: "1 reserva", ceo_detail_hint: "Toca una reserva en el calendario para ver los detalles y aceptarla o rechazarla.", acc_logged_badge: "Cuenta cliente", ceo_logged_badge: "Panel de Stefano", acc_page_title: "Tu cuenta", ceo_heading_title: "Gestión de reservas", lbl_group: "Grupo", lbl_note: "Notas", lbl_tel: "Tel", people_short: "pers.", slot_past: "Pasado", err_privacy: "Debes aceptar la política de privacidad para continuar.", privacy_lbl: "Acepto el tratamiento de mis datos (nombre y teléfono) solo para gestionar la reserva.", back_home: "← Volver al sitio principal", msg_cancel_confirm: "¿Seguro que quieres cancelar esta reserva?", msg_delete_confirm: "¿Borrar definitivamente esta reserva?" }
 };
 Object.keys(EXTRA_TRANSLATIONS).forEach((l) => Object.assign(TRANSLATIONS[l], EXTRA_TRANSLATIONS[l]));
 
@@ -1046,10 +1046,228 @@ function renderAccountViews() {
   });
 }
 
-function renderCeoDashboard() {
+// ================= PANNELLO DI STEFANO (CEO) =================
+let ceoView = "calendar";   // "calendar" | "list"
+let ceoWeekOffset = 0;      // 0 = settimana corrente
+let ceoSelectedId = "";
+
+function statusLabel(status) {
+  return status === "confirmed" ? t("ceo_status_confirmed")
+    : status === "rejected" ? t("ceo_status_rejected")
+    : t("ceo_status_pending");
+}
+
+// Martedì della settimana da mostrare (domenica e lunedì → settimana che sta per iniziare)
+function getCeoWeekDays() {
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const day = today.getDay();
+  const shift = day <= 1 ? 2 - day : -(day - 2);
+  const tuesday = new Date(today.getFullYear(), today.getMonth(), today.getDate() + shift + ceoWeekOffset * 7);
+  return [0, 1, 2, 3, 4].map((i) =>
+    toLocalDateStr(new Date(tuesday.getFullYear(), tuesday.getMonth(), tuesday.getDate() + i))
+  );
+}
+
+function updateBookingStatus(b, status) {
+  const updated = getBookings().map((item) => (item.id === b.id ? { ...item, status } : item));
+  saveBookings(updated);
+  ceoBannerMessage = t(status === "confirmed" ? "ceo_banner_confirmed" : "ceo_banner_rejected", {
+    name: b.name, date: formatDate(b.date), time: b.time
+  });
+  renderCeoDashboard();
+  renderSlots();
+}
+
+function buildCeoRow(b) {
+  const row = document.createElement("div");
+  row.className = "ceo-item";
+
+  const main = document.createElement("div");
+  main.className = "ceo-item-main";
+
+  const title = document.createElement("div");
+  title.className = "ceo-item-title";
+  const pill = document.createElement("span");
+  pill.className = `status-pill st-${b.status}`;
+  pill.textContent = statusLabel(b.status);
+  title.textContent = `${formatDate(b.date)} • ${b.time} — ${b.name} `;
+  title.appendChild(pill);
+
+  const sub = document.createElement("div");
+  sub.className = "ceo-item-sub";
+  sub.textContent = [
+    b.service,
+    `${t("lbl_tel")}: ${b.phone}`,
+    b.userEmail ? `Account: ${b.userEmail}` : "",
+    b.friends ? `${t("lbl_group")}: ${b.friends}` : "",
+    b.notes ? `${t("lbl_note")}: ${b.notes}` : ""
+  ].filter(Boolean).join(" | ");
+
+  main.appendChild(title);
+  main.appendChild(sub);
+
+  const actions = document.createElement("div");
+  actions.className = "ceo-actions";
+  const mkBtn = (cls, label, fn) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `btn-small ${cls}`;
+    btn.textContent = label;
+    btn.addEventListener("click", fn);
+    actions.appendChild(btn);
+  };
+
+  if (b.status !== "confirmed") mkBtn("btn-accept", t("ceo_accept"), () => updateBookingStatus(b, "confirmed"));
+  if (b.status !== "rejected") mkBtn("btn-reject", t("ceo_reject"), () => updateBookingStatus(b, "rejected"));
+  mkBtn("btn-wa-notify", t("ceo_wa_client"), () => {
+    const latest = getBookings().find((item) => item.id === b.id) || b;
+    const cleanPhone = (latest.phone || "").replace(/[^0-9]/g, "");
+    const msg = encodeURIComponent(buildCeoDecisionWaMessage(latest));
+    const url = cleanPhone ? `https://wa.me/${cleanPhone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  });
+  mkBtn("", t("ceo_delete"), () => {
+    if (!window.confirm(t("msg_delete_confirm"))) return;
+    saveBookings(getBookings().filter((item) => item.id !== b.id));
+    if (ceoSelectedId === b.id) ceoSelectedId = "";
+    ceoBannerMessage = t("ceo_banner_deleted");
+    renderCeoDashboard();
+    renderSlots();
+  });
+
+  row.appendChild(main);
+  row.appendChild(actions);
+  return row;
+}
+
+function renderCeoCalendar(bookings) {
+  const grid = document.getElementById("ceoCalGrid");
+  const label = document.getElementById("ceoWeekLabel");
+  const summary = document.getElementById("ceoWeekSummary");
+  const pendingBox = document.getElementById("ceoPendingBox");
+  const detail = document.getElementById("ceoCalDetail");
+  if (!grid) return;
+
+  const locale = LOCALES[currentLang] || "it-IT";
+  const days = getCeoWeekDays();
+  const todayStr = toLocalDateStr(new Date());
+  const active = bookings.filter((b) => b.status !== "rejected");
+  const byKey = {};
+  active.forEach((b) => { byKey[`${b.date} ${b.time}`] = b; });
+
+  // Intestazione settimana
+  const d0 = new Date(days[0] + "T00:00");
+  const d4 = new Date(days[4] + "T00:00");
+  if (label) {
+    label.textContent = `${d0.toLocaleDateString(locale, { day: "numeric", month: "short" })} – ${d4.toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" })}`;
+  }
+  const weekCount = active.filter((b) => days.includes(b.date)).length;
+  const totalSlots = days.length * TIME_SLOTS.length;
+  if (summary) summary.textContent = t("ceo_week_summary", { n: weekCount, free: totalSlots - weekCount });
+
+  // Richieste da confermare (tutte, non solo questa settimana)
+  if (pendingBox) {
+    pendingBox.innerHTML = "";
+    const pending = bookings.filter((b) => b.status === "pending");
+    if (pending.length) {
+      const h = document.createElement("h3");
+      h.className = "pending-title";
+      h.textContent = t("ceo_to_confirm", { n: pending.length });
+      pendingBox.appendChild(h);
+      pending.forEach((b) => pendingBox.appendChild(buildCeoRow(b)));
+    }
+  }
+
+  // Griglia: prima colonna orari, poi 5 giorni
+  grid.innerHTML = "";
+  const corner = document.createElement("div");
+  corner.className = "cal-corner";
+  grid.appendChild(corner);
+
+  days.forEach((ds) => {
+    const head = document.createElement("div");
+    head.className = "cal-day-head" + (ds === todayStr ? " is-today" : "");
+    const dt = new Date(ds + "T00:00");
+    const name = document.createElement("strong");
+    name.textContent = dt.toLocaleDateString(locale, { weekday: "short", day: "numeric", month: "short" });
+    const count = active.filter((b) => b.date === ds).length;
+    const cnt = document.createElement("span");
+    cnt.textContent = count === 1 ? t("ceo_day_one") : t("ceo_day_count", { n: count });
+    head.appendChild(name);
+    head.appendChild(cnt);
+    grid.appendChild(head);
+  });
+
+  TIME_SLOTS.forEach((time) => {
+    const tc = document.createElement("div");
+    tc.className = "cal-time";
+    tc.textContent = time;
+    grid.appendChild(tc);
+
+    days.forEach((ds) => {
+      const b = byKey[`${ds} ${time}`];
+      const cell = document.createElement(b ? "button" : "div");
+      cell.className = "cal-cell" + (ds === todayStr ? " is-today" : "");
+      if (b) {
+        cell.type = "button";
+        cell.classList.add(`cal-${b.status}`);
+        if (b.id === ceoSelectedId) cell.classList.add("is-selected");
+        const n = document.createElement("strong");
+        n.textContent = b.name;
+        const s = document.createElement("span");
+        s.textContent = `${b.service.replace(/\s*\(.*\)$/, "")} • ${statusLabel(b.status)}`;
+        cell.appendChild(n);
+        cell.appendChild(s);
+        cell.setAttribute("aria-label", `${time}, ${b.name}, ${statusLabel(b.status)}`);
+        cell.addEventListener("click", () => {
+          ceoSelectedId = b.id;
+          renderCeoDashboard();
+          const det = document.getElementById("ceoCalDetail");
+          if (det) det.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      } else {
+        cell.classList.add("cal-empty");
+        cell.textContent = isPastSlot(ds, time) ? "" : t("slot_free");
+      }
+      grid.appendChild(cell);
+    });
+  });
+
+  // Dettaglio prenotazione selezionata
+  if (detail) {
+    detail.innerHTML = "";
+    const sel = bookings.find((b) => b.id === ceoSelectedId);
+    if (sel) {
+      detail.appendChild(buildCeoRow(sel));
+    } else {
+      const hint = document.createElement("p");
+      hint.className = "ceo-item-sub";
+      hint.textContent = t("ceo_detail_hint");
+      detail.appendChild(hint);
+    }
+  }
+}
+
+function renderCeoList(bookings) {
   const listEl = document.getElementById("ceoBookingsList");
+  if (!listEl) return;
+  listEl.innerHTML = "";
+  if (!bookings.length) {
+    const empty = document.createElement("p");
+    empty.className = "ceo-item-sub";
+    empty.textContent = t("ceo_no_bookings");
+    listEl.appendChild(empty);
+    return;
+  }
+  bookings.forEach((b) => listEl.appendChild(buildCeoRow(b)));
+}
+
+function renderCeoDashboard() {
   const statsEl = document.getElementById("ceoStats");
   const bannerEl = document.getElementById("ceoActionBanner");
+  const calView = document.getElementById("ceoCalendarView");
+  const listEl = document.getElementById("ceoBookingsList");
   if (!listEl || !isCeoSessionActive()) return;
 
   if (bannerEl) {
@@ -1061,140 +1279,35 @@ function renderCeoDashboard() {
     `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`)
   );
 
-  const pendingCount = bookings.filter((b) => b.status === "pending").length;
-  const confirmedCount = bookings.filter((b) => b.status === "confirmed").length;
-
   if (statsEl) {
     statsEl.textContent = t("ceo_stats_txt", {
       total: bookings.length,
-      pending: pendingCount,
-      confirmed: confirmedCount
+      pending: bookings.filter((b) => b.status === "pending").length,
+      confirmed: bookings.filter((b) => b.status === "confirmed").length
     });
   }
 
-  listEl.innerHTML = "";
-  if (!bookings.length) {
-    const empty = document.createElement("p");
-    empty.className = "ceo-item-sub";
-    empty.textContent = t("ceo_no_bookings");
-    listEl.appendChild(empty);
-    return;
-  }
+  const calBtn = document.getElementById("ceoViewCalBtn");
+  const listBtn = document.getElementById("ceoViewListBtn");
+  if (calBtn) calBtn.classList.toggle("active", ceoView === "calendar");
+  if (listBtn) listBtn.classList.toggle("active", ceoView === "list");
+  if (calView) calView.hidden = ceoView !== "calendar";
+  listEl.hidden = ceoView !== "list";
 
-  bookings.forEach((b) => {
-    const row = document.createElement("div");
-    row.className = "ceo-item";
+  if (ceoView === "calendar") renderCeoCalendar(bookings);
+  else renderCeoList(bookings);
+}
 
-    const main = document.createElement("div");
-    main.className = "ceo-item-main";
-
-    const title = document.createElement("div");
-    title.className = "ceo-item-title";
-
-    const pill = document.createElement("span");
-    pill.className = `status-pill st-${b.status}`;
-    pill.textContent =
-      b.status === "confirmed"
-        ? t("ceo_status_confirmed")
-        : b.status === "rejected"
-        ? t("ceo_status_rejected")
-        : t("ceo_status_pending");
-
-    title.textContent = `${formatDate(b.date)} • ${b.time} — ${b.name} `;
-    title.appendChild(pill);
-
-    const details = [
-      `${b.service}`,
-      `${t("lbl_tel")}: ${b.phone}`,
-      b.userEmail ? `Account: ${b.userEmail}` : "",
-      b.friends ? `${t("lbl_group")}: ${b.friends}` : "",
-      b.notes ? `${t("lbl_note")}: ${b.notes}` : ""
-    ]
-      .filter(Boolean)
-      .join(" | ");
-
-    const sub = document.createElement("div");
-    sub.className = "ceo-item-sub";
-    sub.textContent = details;
-
-    main.appendChild(title);
-    main.appendChild(sub);
-
-    const actions = document.createElement("div");
-    actions.className = "ceo-actions";
-
-    const acceptBtn = document.createElement("button");
-    acceptBtn.type = "button";
-    acceptBtn.className = "btn-small btn-accept";
-    acceptBtn.textContent = t("ceo_accept");
-    acceptBtn.addEventListener("click", () => {
-      const updated = getBookings().map((item) =>
-        item.id === b.id ? { ...item, status: "confirmed" } : item
-      );
-      saveBookings(updated);
-      ceoBannerMessage = t("ceo_banner_confirmed", {
-        name: b.name,
-        date: formatDate(b.date),
-        time: b.time
-      });
-      renderCeoDashboard();
-      renderSlots();
-    });
-
-    const rejectBtn = document.createElement("button");
-    rejectBtn.type = "button";
-    rejectBtn.className = "btn-small btn-reject";
-    rejectBtn.textContent = t("ceo_reject");
-    rejectBtn.addEventListener("click", () => {
-      const updated = getBookings().map((item) =>
-        item.id === b.id ? { ...item, status: "rejected" } : item
-      );
-      saveBookings(updated);
-      ceoBannerMessage = t("ceo_banner_rejected", {
-        name: b.name,
-        date: formatDate(b.date),
-        time: b.time
-      });
-      renderCeoDashboard();
-      renderSlots();
-    });
-
-    const waBtn = document.createElement("button");
-    waBtn.type = "button";
-    waBtn.className = "btn-small btn-wa-notify";
-    waBtn.textContent = t("ceo_wa_client");
-    waBtn.addEventListener("click", () => {
-      const latest = getBookings().find((item) => item.id === b.id) || b;
-      const cleanPhone = (latest.phone || "").replace(/[^0-9]/g, "");
-      const msg = encodeURIComponent(buildCeoDecisionWaMessage(latest));
-      const url = cleanPhone
-        ? `https://wa.me/${cleanPhone}?text=${msg}`
-        : `https://wa.me/?text=${msg}`;
-      window.open(url, "_blank", "noopener,noreferrer");
-    });
-
-    const delBtn = document.createElement("button");
-    delBtn.type = "button";
-    delBtn.className = "btn-small";
-    delBtn.textContent = t("ceo_delete");
-    delBtn.addEventListener("click", () => {
-      if (!window.confirm(t("msg_delete_confirm"))) return;
-      const updated = getBookings().filter((item) => item.id !== b.id);
-      saveBookings(updated);
-      ceoBannerMessage = t("ceo_banner_deleted");
-      renderCeoDashboard();
-      renderSlots();
-    });
-
-    actions.appendChild(acceptBtn);
-    actions.appendChild(rejectBtn);
-    actions.appendChild(waBtn);
-    actions.appendChild(delBtn);
-
-    row.appendChild(main);
-    row.appendChild(actions);
-    listEl.appendChild(row);
-  });
+function initCeoControls() {
+  const on = (id, fn) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("click", fn);
+  };
+  on("ceoViewCalBtn", () => { ceoView = "calendar"; renderCeoDashboard(); });
+  on("ceoViewListBtn", () => { ceoView = "list"; renderCeoDashboard(); });
+  on("ceoPrevWeek", () => { ceoWeekOffset -= 1; ceoSelectedId = ""; renderCeoDashboard(); });
+  on("ceoNextWeek", () => { ceoWeekOffset += 1; ceoSelectedId = ""; renderCeoDashboard(); });
+  on("ceoThisWeek", () => { ceoWeekOffset = 0; ceoSelectedId = ""; renderCeoDashboard(); });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -1415,6 +1528,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  initCeoControls();
   applyLanguage(currentLang);
   renderSlots();
   syncUserUIState();

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=21" />
+  <link rel="stylesheet" href="style.css?v=22" />
 </head>
 <body class="has-mobile-bar">
   <header class="topbar">
@@ -163,14 +163,39 @@
             <span id="ceoStats" class="ceo-stats"></span>
           </div>
           <div class="ceo-toolbar-actions">
-            <a href="index.html#prenota" class="btn btn-ghost btn-sm" data-i18n="ceo_view_cal">Vedi Calendario</a>
+            <div class="view-switch" role="group" aria-label="Vista">
+              <button type="button" id="ceoViewCalBtn" class="view-btn active" data-i18n="ceo_tab_cal">Calendario</button>
+              <button type="button" id="ceoViewListBtn" class="view-btn" data-i18n="ceo_tab_list">Elenco</button>
+            </div>
             <button type="button" id="ceoLogoutBtn" class="btn-small" data-i18n="acc_logout_btn">Esci dall'Account</button>
           </div>
         </div>
 
         <div id="ceoActionBanner" class="ceo-banner" role="status" aria-live="polite" hidden></div>
 
-        <div id="ceoBookingsList" class="ceo-list"></div>
+        <div id="ceoCalendarView">
+          <div id="ceoPendingBox" class="pending-box"></div>
+
+          <div class="cal-nav">
+            <div class="cal-nav-btns">
+              <button type="button" id="ceoPrevWeek" class="btn-small cal-arrow" aria-label="Settimana precedente">‹</button>
+              <button type="button" id="ceoNextWeek" class="btn-small cal-arrow" aria-label="Settimana successiva">›</button>
+              <button type="button" id="ceoThisWeek" class="btn-small" data-i18n="ceo_this_week">Questa settimana</button>
+            </div>
+            <div>
+              <strong id="ceoWeekLabel" class="cal-week-label"></strong>
+              <span id="ceoWeekSummary" class="ceo-stats"></span>
+            </div>
+          </div>
+
+          <div class="cal-scroll">
+            <div id="ceoCalGrid" class="cal-grid"></div>
+          </div>
+
+          <div id="ceoCalDetail" class="cal-detail"></div>
+        </div>
+
+        <div id="ceoBookingsList" class="ceo-list" hidden></div>
       </div>
     </div>
   </main>
@@ -191,6 +216,6 @@
     <a href="index.html" class="mbb-btn mbb-secondary" data-i18n="mbb_home">Sito</a>
   </div>
 
-  <script src="script.js?v=21"></script>
+  <script src="script.js?v=22"></script>
 </body>
 </html>
