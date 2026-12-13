@@ -70,7 +70,7 @@ const TRANSLATIONS = {
     cut4: "Taglio + Barba",
     gallery_ig_btn: "Guarda tutti i tagli su Instagram @ayo_barber_",
     book_title: "Calendario Prenotazioni",
-    book_sub: "Seleziona un giorno (Mar–Sab) e uno degli orari disponibili. C'è 1 posto all'ora: se vieni con i tuoi amici puoi prenotare lo stesso orario indicando quante persone siete e i loro nomi.",
+    book_sub: "Seleziona un giorno (Mar–Sab) e uno degli orari disponibili. Ogni ora c'è un solo posto: una prenotazione vale per una persona.",
     info_hours_lbl: "Orari apertura:",
     info_hours_val: "Martedì – Sabato: 10:00–13:00 e 16:00–20:30",
     info_closed_lbl: "Chiuso:",
@@ -98,7 +98,7 @@ const TRANSLATIONS = {
     opt_p5: "5 persone (gruppo amici)",
     lbl_friends: "Nomi degli amici e servizi richiesti",
     ph_friends: "Es. Luca (taglio), Andrea (taglio + barba)",
-    lbl_service: "Servizio principale",
+    lbl_service: "Servizio",
     opt_srv1: "Taglio Capelli (€15)",
     opt_srv2: "Barba (€10)",
     opt_srv3: "Taglio Capelli + Barba (€25)",
@@ -218,7 +218,7 @@ const TRANSLATIONS = {
     cut4: "Haircut + Beard",
     gallery_ig_btn: "See all cuts on Instagram @ayo_barber_",
     book_title: "Booking Calendar",
-    book_sub: "Pick a day (Tue–Sat) and an available time slot. There is 1 slot per hour: coming with friends? Book the same time and enter how many people you are plus their names.",
+    book_sub: "Pick a day (Tue–Sat) and an available time slot. There is one spot per hour: each booking is for one person.",
     info_hours_lbl: "Opening hours:",
     info_hours_val: "Tuesday – Saturday: 10:00–13:00 and 16:00–20:30",
     info_closed_lbl: "Closed:",
@@ -246,7 +246,7 @@ const TRANSLATIONS = {
     opt_p5: "5 people (group of friends)",
     lbl_friends: "Friends' names and requested services",
     ph_friends: "e.g. Luca (haircut), Andrea (haircut + beard)",
-    lbl_service: "Main service",
+    lbl_service: "Service",
     opt_srv1: "Haircut (€15)",
     opt_srv2: "Beard Trim (€10)",
     opt_srv3: "Haircut + Beard (€25)",
@@ -366,7 +366,7 @@ const TRANSLATIONS = {
     cut4: "Corte + Barba",
     gallery_ig_btn: "Ver todos los cortes en Instagram @ayo_barber_",
     book_title: "Calendario de Reservas",
-    book_sub: "Elige un día (Mar–Sáb) y un horario libre. Hay 1 turno por hora: si vienes con amigos puedes reservar la misma hora indicando cuántas personas sois y sus nombres.",
+    book_sub: "Elige un día (Mar–Sáb) y un horario libre. Hay un solo turno por hora: cada reserva es para una persona.",
     info_hours_lbl: "Horario:",
     info_hours_val: "Martes – Sábado: 10:00–13:00 y 16:00–20:30",
     info_closed_lbl: "Cerrado:",
@@ -394,7 +394,7 @@ const TRANSLATIONS = {
     opt_p5: "5 personas (grupo de amigos)",
     lbl_friends: "Nombres de amigos y servicios",
     ph_friends: "Ej. Luca (corte), Andrea (corte + barba)",
-    lbl_service: "Servicio principal",
+    lbl_service: "Servicio",
     opt_srv1: "Corte de Pelo (€15)",
     opt_srv2: "Barba (€10)",
     opt_srv3: "Corte de Pelo + Barba (€25)",
@@ -836,10 +836,8 @@ function buildClientWaMessage(dataObj) {
     `• Orario: ${dataObj.time}`,
     `• Nome: ${dataObj.name}`,
     `• Telefono: ${dataObj.phone}`,
-    `• Persone: ${dataObj.people}`,
-    `• Servizio principale: ${dataObj.service}`
+    `• Servizio: ${dataObj.service}`
   ];
-  if (dataObj.friends) lines.push(`• Amici / Dettagli gruppo: ${dataObj.friends}`);
   if (dataObj.notes) lines.push(`• Note: ${dataObj.notes}`);
   return lines.join("\n");
 }
@@ -848,7 +846,7 @@ function buildCeoDecisionWaMessage(booking) {
   if (booking.status === "confirmed") {
     return [
       `Ciao ${booking.name}, qui A-Yò Barber (Via Canepa 38, Oristano)!`,
-      `La tua prenotazione per ${formatDate(booking.date)} alle ore ${booking.time} (${booking.service}, ${booking.people} pers.) è CONFERMATA.`,
+      `La tua prenotazione per ${formatDate(booking.date)} alle ore ${booking.time} (${booking.service}) è CONFERMATA.`,
       "Ti aspettiamo in Via Canepa 38!"
     ].join("\n");
   }
@@ -1011,7 +1009,7 @@ function renderAccountViews() {
         ? t("ceo_status_rejected")
         : t("ceo_status_pending");
 
-    title.textContent = `${formatDate(b.date)} • ${b.time} — ${b.service} (${b.people} ${t("people_short")}) `;
+    title.textContent = `${formatDate(b.date)} • ${b.time} — ${b.service} `;
     title.appendChild(pill);
 
     const details = [
@@ -1102,7 +1100,7 @@ function renderCeoDashboard() {
         ? t("ceo_status_rejected")
         : t("ceo_status_pending");
 
-    title.textContent = `${formatDate(b.date)} • ${b.time} — ${b.name} (${b.people} ${t("people_short")}) `;
+    title.textContent = `${formatDate(b.date)} • ${b.time} — ${b.name} `;
     title.appendChild(pill);
 
     const details = [
