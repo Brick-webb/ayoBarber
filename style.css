@@ -206,7 +206,7 @@ h1, h2, h3 { margin: 0; }
 /* ---------- Listino ---------- */
 .listino-wrap { max-width: 860px; }
 .price-list { list-style: none; margin: 0; padding: 0; }
-.price-list li { padding: 26px 0; border-top: 1px solid var(--line); }
+.price-list li { padding: 20px 0; border-top: 1px solid var(--line); }
 .price-list li:last-child { border-bottom: 1px solid var(--line); }
 .price-row { display: flex; align-items: baseline; gap: 14px; }
 .price-row h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1; }
