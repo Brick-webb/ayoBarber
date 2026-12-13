@@ -472,9 +472,9 @@ let selectedSlot = "";
 let ceoBannerMessage = "";
 
 const EXTRA_TRANSLATIONS = {
-  it: { lbl_group: "Gruppo", lbl_note: "Note", lbl_tel: "Tel", people_short: "pers.", slot_past: "Passato", err_privacy: "Devi accettare l'informativa privacy per continuare.", privacy_lbl: "Acconsento al trattamento dei miei dati (nome e telefono) solo per gestire la prenotazione.", back_home: "← Torna al sito principale", msg_cancel_confirm: "Vuoi davvero annullare questa prenotazione?", msg_delete_confirm: "Eliminare definitivamente questa prenotazione?" },
-  en: { lbl_group: "Group", lbl_note: "Notes", lbl_tel: "Phone", people_short: "ppl", slot_past: "Past", err_privacy: "Please accept the privacy notice to continue.", privacy_lbl: "I agree to the processing of my data (name and phone) only to manage the booking.", back_home: "← Back to main site", msg_cancel_confirm: "Do you really want to cancel this booking?", msg_delete_confirm: "Permanently delete this booking?" },
-  es: { lbl_group: "Grupo", lbl_note: "Notas", lbl_tel: "Tel", people_short: "pers.", slot_past: "Pasado", err_privacy: "Debes aceptar la política de privacidad para continuar.", privacy_lbl: "Acepto el tratamiento de mis datos (nombre y teléfono) solo para gestionar la reserva.", back_home: "← Volver al sitio principal", msg_cancel_confirm: "¿Seguro que quieres cancelar esta reserva?", msg_delete_confirm: "¿Borrar definitivamente esta reserva?" }
+  it: { acc_logged_badge: "Account cliente", ceo_logged_badge: "Pannello di Stefano", acc_page_title: "Il tuo account", ceo_heading_title: "Gestione prenotazioni", lbl_group: "Gruppo", lbl_note: "Note", lbl_tel: "Tel", people_short: "pers.", slot_past: "Passato", err_privacy: "Devi accettare l'informativa privacy per continuare.", privacy_lbl: "Acconsento al trattamento dei miei dati (nome e telefono) solo per gestire la prenotazione.", back_home: "← Torna al sito principale", msg_cancel_confirm: "Vuoi davvero annullare questa prenotazione?", msg_delete_confirm: "Eliminare definitivamente questa prenotazione?" },
+  en: { acc_logged_badge: "Client account", ceo_logged_badge: "Stefano's panel", acc_page_title: "Your account", ceo_heading_title: "Booking management", lbl_group: "Group", lbl_note: "Notes", lbl_tel: "Phone", people_short: "ppl", slot_past: "Past", err_privacy: "Please accept the privacy notice to continue.", privacy_lbl: "I agree to the processing of my data (name and phone) only to manage the booking.", back_home: "← Back to main site", msg_cancel_confirm: "Do you really want to cancel this booking?", msg_delete_confirm: "Permanently delete this booking?" },
+  es: { acc_logged_badge: "Cuenta cliente", ceo_logged_badge: "Panel de Stefano", acc_page_title: "Tu cuenta", ceo_heading_title: "Gestión de reservas", lbl_group: "Grupo", lbl_note: "Notas", lbl_tel: "Tel", people_short: "pers.", slot_past: "Pasado", err_privacy: "Debes aceptar la política de privacidad para continuar.", privacy_lbl: "Acepto el tratamiento de mis datos (nombre y teléfono) solo para gestionar la reserva.", back_home: "← Volver al sitio principal", msg_cancel_confirm: "¿Seguro que quieres cancelar esta reserva?", msg_delete_confirm: "¿Borrar definitivamente esta reserva?" }
 };
 Object.keys(EXTRA_TRANSLATIONS).forEach((l) => Object.assign(TRANSLATIONS[l], EXTRA_TRANSLATIONS[l]));
 
@@ -608,7 +608,7 @@ function applyTheme(theme) {
   const btn = document.getElementById("themeToggle");
   if (btn) btn.textContent = isLight ? "☀️" : "🌙";
   const metaTheme = document.querySelector('meta[name="theme-color"]');
-  if (metaTheme) metaTheme.setAttribute("content", isLight ? "#ffffff" : "#0f0f12");
+  if (metaTheme) metaTheme.setAttribute("content", isLight ? "#F3F4F1" : "#0E1628");
 }
 
 function toggleAyoTheme() {
@@ -1200,7 +1200,7 @@ function renderCeoDashboard() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+  applyTheme(localStorage.getItem(THEME_KEY) || "light");
 
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
