@@ -1,8 +1,11 @@
 const SHOP_WHATSAPP = "393330000000";
 
 const CEO_EMAIL = "ceo@ayobarber.it";
-const CEO_PASS = "ayobarber2026";
+// Solo l'hash SHA-256 della password ("ayo-barber::" + password): la password non è più leggibile nel sorgente.
+// ATTENZIONE: senza un backend questa resta una protezione debole (vedi note di consegna).
+const CEO_PASS_HASH = "e4323cd04bb164a51be197d0cb8dea79b3817db659a4f560364175589aa81146";
 const CEO_NAME = "Stefano (CEO)";
+const PASS_SALT = "ayo-barber::";
 
 const STORAGE_KEY = "ayo_barber_bookings_v2";
 const USERS_KEY = "ayo_barber_users_v1";
@@ -468,13 +471,52 @@ if (!TRANSLATIONS[currentLang]) currentLang = "it";
 let selectedSlot = "";
 let ceoBannerMessage = "";
 
+const EXTRA_TRANSLATIONS = {
+  it: { lbl_group: "Gruppo", lbl_note: "Note", lbl_tel: "Tel", people_short: "pers.", slot_past: "Passato", err_privacy: "Devi accettare l'informativa privacy per continuare.", privacy_lbl: "Acconsento al trattamento dei miei dati (nome e telefono) solo per gestire la prenotazione.", back_home: "← Torna al sito principale", msg_cancel_confirm: "Vuoi davvero annullare questa prenotazione?", msg_delete_confirm: "Eliminare definitivamente questa prenotazione?" },
+  en: { lbl_group: "Group", lbl_note: "Notes", lbl_tel: "Phone", people_short: "ppl", slot_past: "Past", err_privacy: "Please accept the privacy notice to continue.", privacy_lbl: "I agree to the processing of my data (name and phone) only to manage the booking.", back_home: "← Back to main site", msg_cancel_confirm: "Do you really want to cancel this booking?", msg_delete_confirm: "Permanently delete this booking?" },
+  es: { lbl_group: "Grupo", lbl_note: "Notas", lbl_tel: "Tel", people_short: "pers.", slot_past: "Pasado", err_privacy: "Debes aceptar la política de privacidad para continuar.", privacy_lbl: "Acepto el tratamiento de mis datos (nombre y teléfono) solo para gestionar la reserva.", back_home: "← Volver al sitio principal", msg_cancel_confirm: "¿Seguro que quieres cancelar esta reserva?", msg_delete_confirm: "¿Borrar definitivamente esta reserva?" }
+};
+Object.keys(EXTRA_TRANSLATIONS).forEach((l) => Object.assign(TRANSLATIONS[l], EXTRA_TRANSLATIONS[l]));
+
 function t(key, vars = {}) {
   const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.it;
   let str = dict[key] || TRANSLATIONS.it[key] || key;
   Object.entries(vars).forEach(([k, v]) => {
-    str = str.replace(`{${k}}`, v);
+    str = str.split(`{${k}}`).join(v);
   });
   return str;
+}
+
+const LOCALES = { it: "it-IT", en: "en-GB", es: "es-ES" };
+
+// "2026-12-15" -> "mar 15 dic 2026" nella lingua scelta
+function formatDate(dateStr) {
+  if (!dateStr) return "";
+  const [y, m, d] = dateStr.split("-").map(Number);
+  const dt = new Date(y, m - 1, d);
+  return dt.toLocaleDateString(LOCALES[currentLang] || "it-IT", {
+    weekday: "short", day: "numeric", month: "short", year: "numeric"
+  });
+}
+
+// Data locale (non UTC) in formato YYYY-MM-DD
+function toLocalDateStr(dt) {
+  const yyyy = dt.getFullYear();
+  const mm = String(dt.getMonth() + 1).padStart(2, "0");
+  const dd = String(dt.getDate()).padStart(2, "0");
+  return `${yyyy}-${mm}-${dd}`;
+}
+
+function isPastSlot(dateStr, timeStr) {
+  const [y, m, d] = dateStr.split("-").map(Number);
+  const [hh, mi] = timeStr.split(":").map(Number);
+  return new Date(y, m - 1, d, hh, mi) <= new Date();
+}
+
+async function hashPassword(pass) {
+  const data = new TextEncoder().encode(PASS_SALT + pass);
+  const buf = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 function getBookings() {
@@ -544,11 +586,9 @@ function getNextOpenDateStr() {
   const d = new Date();
   for (let i = 0; i < 10; i++) {
     const cand = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i);
-    const yyyy = cand.getFullYear();
-    const mm = String(cand.getMonth() + 1).padStart(2, "0");
-    const dd = String(cand.getDate()).padStart(2, "0");
-    const str = `${yyyy}-${mm}-${dd}`;
-    if (!isClosedDay(str)) return str;
+    const str = toLocalDateStr(cand);
+    // salta i giorni chiusi e i giorni in cui tutti gli orari sono già passati
+    if (!isClosedDay(str) && TIME_SLOTS.some((s) => !isPastSlot(str, s))) return str;
   }
   return "";
 }
@@ -735,11 +775,16 @@ function renderSlots() {
     return;
   }
 
+  if (selectedSlot && isPastSlot(dateVal, selectedSlot)) selectedSlot = "";
+
   TIME_SLOTS.forEach((timeStr) => {
     const existing = getSlotBooking(dateVal, timeStr);
+    const past = isPastSlot(dateVal, timeStr);
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "slot-btn";
+    btn.setAttribute("role", "radio");
+    btn.setAttribute("aria-checked", selectedSlot === timeStr ? "true" : "false");
 
     const timeSpan = document.createElement("span");
     timeSpan.className = "slot-time";
@@ -748,7 +793,11 @@ function renderSlots() {
     const statusSpan = document.createElement("span");
     statusSpan.className = "slot-status";
 
-    if (!existing) {
+    if (past) {
+      btn.classList.add("past");
+      btn.disabled = true;
+      statusSpan.textContent = t("slot_past");
+    } else if (!existing) {
       btn.classList.add("free");
       if (selectedSlot === timeStr) btn.classList.add("selected");
       statusSpan.textContent = t("slot_free");
@@ -783,7 +832,7 @@ function toggleFriendsField() {
 function buildClientWaMessage(dataObj) {
   const lines = [
     "Ciao A-Yò Barber (Via Canepa 38, Oristano), vorrei prenotare:",
-    `• Giorno: ${dataObj.date}`,
+    `• Giorno: ${formatDate(dataObj.date)}`,
     `• Orario: ${dataObj.time}`,
     `• Nome: ${dataObj.name}`,
     `• Telefono: ${dataObj.phone}`,
@@ -799,12 +848,13 @@ function buildCeoDecisionWaMessage(booking) {
   if (booking.status === "confirmed") {
     return [
       `Ciao ${booking.name}, qui A-Yò Barber (Via Canepa 38, Oristano)!`,
-      `La tua prenotazione per il ${booking.date} alle ore ${booking.time} (${booking.service}, ${booking.people} pers.) è CONFERMATA.`
+      `La tua prenotazione per ${formatDate(booking.date)} alle ore ${booking.time} (${booking.service}, ${booking.people} pers.) è CONFERMATA.`,
+      "Ti aspettiamo in Via Canepa 38!"
     ].join("\n");
   }
   return [
     `Ciao ${booking.name}, qui A-Yò Barber (Via Canepa 38, Oristano).`,
-    `Purtroppo l'orario del ${booking.date} alle ore ${booking.time} non è disponibile. Contattaci per scegliere un altro orario!`
+    `Purtroppo l'orario di ${formatDate(booking.date)} alle ore ${booking.time} non è disponibile. Contattaci per scegliere un altro orario!`
   ].join("\n");
 }
 
@@ -826,18 +876,28 @@ function collectBookingForm() {
   const serviceVal = serviceSelect ? serviceSelect.value : "";
   const notesVal = notesInput ? notesInput.value.trim() : "";
 
-  if (!dateVal || isClosedDay(dateVal) || !selectedSlot) {
-    if (feedback) feedback.textContent = t("err_pick_date_slot");
+  const privacyBox = document.getElementById("privacyConsent");
+  const fail = (key) => {
+    if (feedback) {
+      feedback.classList.add("error-text");
+      feedback.textContent = t(key);
+    }
     return null;
+  };
+  if (feedback) feedback.classList.remove("error-text");
+
+  if (!dateVal || isClosedDay(dateVal) || !selectedSlot || isPastSlot(dateVal, selectedSlot)) {
+    return fail("err_pick_date_slot");
   }
   if (!nameVal || !phoneVal) {
-    if (feedback) feedback.textContent = t("err_fill_fields");
-    return null;
+    return fail("err_fill_fields");
+  }
+  if (privacyBox && !privacyBox.checked) {
+    return fail("err_privacy");
   }
   if (getSlotBooking(dateVal, selectedSlot)) {
-    if (feedback) feedback.textContent = t("err_slot_taken");
     renderSlots();
-    return null;
+    return fail("err_slot_taken");
   }
 
   const loggedUser = getCurrentUser();
@@ -951,17 +1011,17 @@ function renderAccountViews() {
         ? t("ceo_status_rejected")
         : t("ceo_status_pending");
 
-    title.textContent = `${b.date} • ${b.time} — ${b.service} (${b.people} pers.) `;
+    title.textContent = `${formatDate(b.date)} • ${b.time} — ${b.service} (${b.people} ${t("people_short")}) `;
     title.appendChild(pill);
 
     const details = [
-      b.friends ? `Gruppo: ${b.friends}` : "",
-      b.notes ? `Note: ${b.notes}` : ""
+      b.friends ? `${t("lbl_group")}: ${b.friends}` : "",
+      b.notes ? `${t("lbl_note")}: ${b.notes}` : ""
     ].filter(Boolean).join(" | ");
 
     const sub = document.createElement("div");
     sub.className = "ceo-item-sub";
-    sub.textContent = details || `Tel: ${b.phone}`;
+    sub.textContent = details || `${t("lbl_tel")}: ${b.phone}`;
 
     main.appendChild(title);
     main.appendChild(sub);
@@ -975,6 +1035,7 @@ function renderAccountViews() {
       cancelBtn.className = "btn-small btn-reject";
       cancelBtn.textContent = t("acc_cancel_booking");
       cancelBtn.addEventListener("click", () => {
+        if (!window.confirm(t("msg_cancel_confirm"))) return;
         const updated = getBookings().filter((item) => item.id !== b.id);
         saveBookings(updated);
         renderAccountViews();
@@ -1041,15 +1102,15 @@ function renderCeoDashboard() {
         ? t("ceo_status_rejected")
         : t("ceo_status_pending");
 
-    title.textContent = `${b.date} • ${b.time} — ${b.name} (${b.people} pers.) `;
+    title.textContent = `${formatDate(b.date)} • ${b.time} — ${b.name} (${b.people} ${t("people_short")}) `;
     title.appendChild(pill);
 
     const details = [
       `${b.service}`,
-      `Tel: ${b.phone}`,
+      `${t("lbl_tel")}: ${b.phone}`,
       b.userEmail ? `Account: ${b.userEmail}` : "",
-      b.friends ? `Gruppo: ${b.friends}` : "",
-      b.notes ? `Note: ${b.notes}` : ""
+      b.friends ? `${t("lbl_group")}: ${b.friends}` : "",
+      b.notes ? `${t("lbl_note")}: ${b.notes}` : ""
     ]
       .filter(Boolean)
       .join(" | ");
@@ -1075,7 +1136,7 @@ function renderCeoDashboard() {
       saveBookings(updated);
       ceoBannerMessage = t("ceo_banner_confirmed", {
         name: b.name,
-        date: b.date,
+        date: formatDate(b.date),
         time: b.time
       });
       renderCeoDashboard();
@@ -1093,7 +1154,7 @@ function renderCeoDashboard() {
       saveBookings(updated);
       ceoBannerMessage = t("ceo_banner_rejected", {
         name: b.name,
-        date: b.date,
+        date: formatDate(b.date),
         time: b.time
       });
       renderCeoDashboard();
@@ -1119,6 +1180,7 @@ function renderCeoDashboard() {
     delBtn.className = "btn-small";
     delBtn.textContent = t("ceo_delete");
     delBtn.addEventListener("click", () => {
+      if (!window.confirm(t("msg_delete_confirm"))) return;
       const updated = getBookings().filter((item) => item.id !== b.id);
       saveBookings(updated);
       ceoBannerMessage = t("ceo_banner_deleted");
@@ -1166,7 +1228,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const userRegisterForm = document.getElementById("userRegisterForm");
   const userRegisterFeedback = document.getElementById("userRegisterFeedback");
   if (userRegisterForm) {
-    userRegisterForm.addEventListener("submit", (e) => {
+    userRegisterForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = document.getElementById("regName").value.trim();
       const email = document.getElementById("regEmail").value.trim().toLowerCase();
@@ -1207,7 +1269,7 @@ document.addEventListener("DOMContentLoaded", () => {
         name,
         email,
         phone,
-        password: pass,
+        passwordHash: await hashPassword(pass),
         role: "client",
         createdAt: new Date().toISOString()
       };
@@ -1225,12 +1287,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const userLoginForm = document.getElementById("userLoginForm");
   const userLoginFeedback = document.getElementById("userLoginFeedback");
   if (userLoginForm) {
-    userLoginForm.addEventListener("submit", (e) => {
+    userLoginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = document.getElementById("loginEmail").value.trim().toLowerCase();
       const pass = document.getElementById("loginPassword").value;
+      const passHash = await hashPassword(pass);
 
-      if (email === CEO_EMAIL.toLowerCase() && pass === CEO_PASS) {
+      if (email === CEO_EMAIL.toLowerCase() && passHash === CEO_PASS_HASH) {
         userLoginFeedback.textContent = "";
         ceoBannerMessage = "";
         setCurrentUser({
@@ -1247,12 +1310,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const users = getUsers();
       const found = users.find(
-        (u) => u.email.toLowerCase() === email && u.password === pass
+        (u) => u.email.toLowerCase() === email &&
+          (u.passwordHash === passHash || (u.password && u.password === pass))
       );
 
       if (!found) {
         userLoginFeedback.textContent = t("err_login_invalid");
         return;
+      }
+
+      // Migra i vecchi account con password in chiaro all'hash
+      if (found.password) {
+        found.passwordHash = passHash;
+        delete found.password;
+        saveUsers(users);
       }
 
       userLoginFeedback.textContent = "";
@@ -1276,8 +1347,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const dateInput = document.getElementById("data");
   if (dateInput) {
-    const todayStr = new Date().toISOString().split("T")[0];
-    dateInput.min = todayStr;
+    const now = new Date();
+    dateInput.min = toLocalDateStr(now);
+    // prenotazioni fino a 60 giorni avanti
+    dateInput.max = toLocalDateStr(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 60));
     dateInput.value = getNextOpenDateStr();
     dateInput.addEventListener("change", () => {
       selectedSlot = "";
@@ -1307,7 +1380,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (feedback) {
         feedback.textContent = t("msg_req_sent", {
-          date: entry.date,
+          date: formatDate(entry.date),
           time: entry.time
         });
       }
